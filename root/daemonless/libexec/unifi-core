@@ -15,13 +15,17 @@ until nc -z 127.0.0.1 11010 2>/dev/null; do
     sleep 2
 done
 
-mkdir -p /data/unifi-core/config/http /data/unifi-core/logs
+mkdir -p /data/unifi-core/config/http /data/unifi-core/config/cache \
+    /data/unifi-core/logs /data/unifi-core/backups /data/unifi-core/firmware \
+    /data/unifi-core/uploads
 
 # cd to app dir: bundled service.js uses __dirname=/ in webpack, so ./webrtc.node
 # resolves relative to CWD; must be in app dir for the native addon to load.
 cd /usr/share/unifi-core/app
 
-# TODO: run as bsd once binary permissions are fixed (binaries are 0700 root in rootfs)
+# Must run as root: unifi-core invokes systemctl (talks to root:wheel 0660
+# /var/run/rcd.sock) and nginx -s reload (rewrites /usr/local/etc/nginx/nginx.conf
+# and signals the root-owned nginx master bound to port 443).
 exec env \
     NODE_ENV=production \
     NODE_CONFIG_DIR=/usr/share/unifi-core/app/config/:/data/unifi-core/config/overrides/ \

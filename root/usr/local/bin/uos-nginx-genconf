@@ -3,7 +3,7 @@
 # Pre-setup:  serve the uhd-setup wizard via the static site-setup template.
 # Post-setup: unifi-core generates site-*.conf (site-local-ip serves the
 #             unifi-portal shell) — include those instead.
-# Called from the nginx s6 run script and from the nginx wrapper on every
+# Called from the nginx rcd run script and from the nginx wrapper on every
 # unifi-core initiated reload, so the switch happens when setup completes.
 
 HTTPDIR=/data/unifi-core/config/http

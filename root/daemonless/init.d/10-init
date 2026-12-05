@@ -6,6 +6,13 @@ set -e
 # Ensure runtime dirs exist
 mkdir -p /var/run/dbus
 
+# Guard against Linuxulator shadow dir: if /compat/linux/data exists in the
+# overlay (not a mountpoint), Linux ELF writes would land there instead of /data.
+if [ -e /compat/linux/data ] && ! mount -p 2>/dev/null | awk '$2 == "/compat/linux/data" { found=1 } END { exit !found }'; then
+    echo "[init] WARNING: removing non-mountpoint /compat/linux/data to prevent shadowing /data"
+    rm -rf /compat/linux/data
+fi
+
 # Host/proc metadata required by ulp-go, uid-agent, and Linux Node.
 # In a FreeBSD jail linprocfs usually cannot be mounted from inside the
 # container, so provide small static files for the fields these services read.
@@ -29,9 +36,6 @@ fi
 if [ ! -f /compat/linux/proc/self/stat ]; then
     printf '1 (node) S 0 0 0 0 0 0 0 0 0 0 0 0 0 0 20 0 1 0 0 268435456 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n' > /compat/linux/proc/self/stat
 fi
-
-DATA=/config
-mkdir -p "${DATA}"
 
 # Generate persistent device UUID. UniFi Network validates UniFi OS Server
 # hardware UUIDs and requires a version 5 UUID.
@@ -93,15 +97,6 @@ if [ ! -f /compat/linux/etc/machine-id ]; then
     echo "${MACHINE_ID}" > /compat/linux/var/lib/dbus/machine-id
     echo "[init] Generated machine-id: ${MACHINE_ID}"
 fi
-
-# unifi-core and unifi binaries are extracted 0700 root — make readable
-chmod -R o+rX /usr/share/unifi-core 2>/dev/null || true
-chmod -R o+rX /usr/share/unifi 2>/dev/null || true
-chmod -R o+rX /usr/share/unifi-assets 2>/dev/null || true
-# ulp-go (users app) and uid-agent ship static UI bundles (SWAI) that nginx
-# (running as bsd) must read directly; also extracted 0700 root
-chmod -R o+rX /usr/lib/ulp-go 2>/dev/null || true
-chmod -R o+rX /usr/lib/uid-agent 2>/dev/null || true
 
 # Real UOS containers write this from the entrypoint (uos-entrypoint.sh);
 # unifi-core reads it for the firmware-platform identifier used in update

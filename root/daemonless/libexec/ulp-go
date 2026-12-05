@@ -17,8 +17,8 @@ done
 mkdir -p /data/ulp-go/log /data/ulp-go/ws /data/ulp-go/tmp /srv/ulp-go
 # Linux ELF (linuxulator) sees /run as /compat/linux/run
 mkdir -p /compat/linux/run/ulp-go
+chown -R bsd:bsd /data/ulp-go /srv/ulp-go /compat/linux/run/ulp-go
 
-# TODO: run as bsd once binary permissions are fixed (binaries are 0700 root in rootfs)
 exec env \
     ULP_DATA_DIR=/data/ulp-go \
     ULP_LOG_DIR=/data/ulp-go/log \
@@ -27,4 +27,4 @@ exec env \
     ULP_HDD_DIR=/srv/ulp-go \
     ULP_STATIC_DIR=/usr/lib/ulp-go \
     ULP_RUN_DIR=/run/ulp-go \
-    /usr/local/bin/ulp-go-app --prop /usr/lib/ulp-go/config.props
+    dsu bsd /usr/local/bin/ulp-go-app --prop /usr/lib/ulp-go/config.props

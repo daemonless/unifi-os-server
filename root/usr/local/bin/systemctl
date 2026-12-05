@@ -1,10 +1,10 @@
 #!/bin/sh
 # systemctl shim — unifi-core manages services (systemctl enable --now unifi,
 # disable --now, restart, kill, is-active, is-system-running) on UniFi OS.
-# Map known units to s6 service dirs; unknown units succeed as no-ops so
+# Map known units to rcd services; unknown units succeed as no-ops so
 # unifi-core's "uncontrolled services" management doesn't error out.
 
-SVCDIR=/run/s6/services
+RCDDIR=/usr/local/etc/rcd.d
 
 map_unit() {
     case "${1%.service}" in
@@ -14,59 +14,90 @@ map_unit() {
         nginx) echo "nginx" ;;
         postgres|postgresql*) echo "postgres" ;;
         mongod|mongodb) echo "mongodb" ;;
+        unifi-core) echo "unifi-core" ;;
+        uos-agent) echo "uos-agent" ;;
         *) echo "" ;;
     esac
 }
+
+quiet=0
+
+# Skip leading flags (e.g. systemctl -q is-active unifi, --no-block restart)
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -q|--quiet)
+            quiet=1
+            shift
+            ;;
+        -*)
+            shift
+            ;;
+        *)
+            break
+            ;;
+    esac
+done
 
 cmd="$1"
 [ $# -gt 0 ] && shift
 
 case "$cmd" in
     is-system-running)
-        echo "running"
+        [ "$quiet" = 0 ] && echo "running"
         exit 0
         ;;
-    start|stop|restart|enable|disable|kill|mask|unmask|is-active|is-enabled)
+    start|stop|restart|reload|enable|disable|kill|mask|unmask|status|is-active|is-enabled)
         ;;
     *)
         exit 0
         ;;
 esac
 
-# Last non-flag argument is the unit name (skips --now, --wait, ...)
+# Last non-flag argument is the unit name (skips -q, --now, --wait, ...)
 unit=""
 for a in "$@"; do
     case "$a" in
-        --*) ;;
+        -q|--quiet) quiet=1 ;;
+        -*) ;;
         *) unit="$a" ;;
     esac
 done
 
 svc=$(map_unit "$unit")
 [ -z "$svc" ] && exit 0
-dir="$SVCDIR/$svc"
-[ -d "$dir" ] || exit 0
+[ -f "$RCDDIR/${svc}.ucl" ] || exit 0
 
 case "$cmd" in
     start|enable)
-        exec s6-svc -u "$dir"
+        exec /sbin/rcctl start "$svc"
         ;;
     stop|disable|kill)
-        exec s6-svc -d "$dir"
+        exec /sbin/rcctl stop "$svc"
         ;;
     restart)
-        exec s6-svc -r "$dir"
+        exec /sbin/rcctl restart "$svc"
         ;;
-    is-active)
-        if s6-svstat "$dir" 2>/dev/null | grep -q '^up'; then
-            echo active
+    reload)
+        exec /sbin/rcctl reload "$svc"
+        ;;
+    status)
+        out=$(/sbin/rcctl status "$svc" 2>&1)
+        [ "$quiet" = 0 ] && [ -n "$out" ] && printf '%s\n' "$out"
+        if printf '%s\n' "$out" | awk -v s="$svc" '$1 == s && $2 == "running" { found=1 } END { exit !found }'; then
             exit 0
         fi
-        echo inactive
+        exit 3
+        ;;
+    is-active)
+        if /sbin/rcctl status "$svc" 2>/dev/null | awk -v s="$svc" '$1 == s && $2 == "running" { found=1 } END { exit !found }'; then
+            [ "$quiet" = 0 ] && echo active
+            exit 0
+        fi
+        [ "$quiet" = 0 ] && echo inactive
         exit 3
         ;;
     is-enabled)
-        echo enabled
+        [ "$quiet" = 0 ] && echo enabled
         exit 0
         ;;
     mask|unmask)

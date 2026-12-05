@@ -4,12 +4,12 @@
 # Depends on: (none)
 
 mkdir -p /data/unifi/db /data/unifi/run /data/unifi/logs
+chown -R bsd:bsd /data/unifi/db /data/unifi/run /data/unifi/logs
 
 # Remove stale lock file if mongod was not cleanly shut down
 rm -f /data/unifi/db/mongod.lock 2>/dev/null
 
-# TODO: run as bsd once binary permissions are fixed
-exec /usr/local/bin/mongod \
+exec dsu bsd /usr/local/bin/mongod \
     --port 27117 \
     --dbpath /data/unifi/db \
     --unixSocketPrefix /data/unifi/run \
