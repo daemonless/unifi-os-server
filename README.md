@@ -23,12 +23,8 @@ Highly experimental: Ubiquiti UniFi OS Server on FreeBSD — runs the full UniFi
 | **Source** | [https://ui.com/consoles/unifi-os-server](https://ui.com/consoles/unifi-os-server) |
 | **Website** | [https://ui.com/](https://ui.com/) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
-
 ## Prerequisites
+
 **Linux binary compatibility must be loaded on the host.** unifi-core, uos-agent and uid-agent are Linux ELF binaries run through linuxulator, and a jail cannot load kernel modules itself:
 
 ```sh
@@ -48,8 +44,7 @@ services:
     image: "ghcr.io/daemonless/unifi-os-server:latest"
     container_name: unifi-os-server
     volumes:
-      - "/containers/unifi-os-server/data:/data"
-      - "/containers/unifi-os-server/data:/compat/linux/data"
+      - "/containers/unifi-os-server:/data"
     annotations:
       org.freebsd.jail.allow.mlock: "true"
       org.freebsd.jail.allow.sysvipc: "true"
@@ -83,13 +78,10 @@ services:
       - container: 'args:--pull'
       - template: !ENV '${PWD}/template.conf'
     volumes:
-      - unifi-os-server_data: /data
-      - unifi-os-server_data: /compat/linux/data
+      - unifi-os-server: /data
 volumes:
-  unifi-os-server_data:
-    device: '/containers/unifi-os-server/data'
-  unifi-os-server_data:
-    device: '/containers/unifi-os-server/data'
+  unifi-os-server:
+    device: '/containers/unifi-os-server'
 ```
 
 **Makejail**:
@@ -134,8 +126,7 @@ services:
     network:
       - mode: host
     volumes:
-      - "/containers/unifi-os-server/data:/data"
-      - "/containers/unifi-os-server/data:/compat/linux/data"
+      - "/containers/unifi-os-server:/data"
 ```
 
 Save as `bastille-compose.yml`, then run `bastille up`.
@@ -148,8 +139,6 @@ Save as `bastille-compose.yml`, then run `bastille up`.
 
 **Moving devices from another controller.** Adopted devices keep working and follow their inform URL. Move one with `set-inform http://<host-ip>:8080/inform` over SSH (the device SSH credentials are in the old controller's Device SSH Authentication settings), or move all of them by setting the old controller's Inform Host override to the new address. Shut the old controller down once everything is online.
 
-**Double `/data` mount.** The Linux services open SQLite databases under the Linux compat root, so the same data directory must be mounted at both `/data` and `/compat/linux/data`.
-
 
 ## Parameters
 
@@ -158,7 +147,11 @@ Save as `bastille-compose.yml`, then run `bastille up`.
 | Path | Description |
 |------|-------------|
 | `/data` | Persistent data (database, config, certs) |
-| `/compat/linux/data` |  |
+
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
