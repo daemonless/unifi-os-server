@@ -11,8 +11,8 @@ done
 mkdir -p /data/uid/log /data/uid/ws
 # Linux ELF sees /run as /compat/linux/run (linuxulator path translation)
 mkdir -p /compat/linux/run/uid /srv/uid /data/unifi-access
+chown -R bsd:bsd /data/uid /compat/linux/run/uid /srv/uid /data/unifi-access
 
-# TODO: run as bsd once binary permissions are fixed (binaries are 0700 root in rootfs)
 exec env \
     UNIFI_GOAPP_BUILD_JSON=/usr/lib/uid-agent/build.json \
-    /usr/local/bin/uid-agent-app --props /usr/lib/uid-agent/config.props
+    dsu bsd /usr/local/bin/uid-agent-app --props /usr/lib/uid-agent/config.props

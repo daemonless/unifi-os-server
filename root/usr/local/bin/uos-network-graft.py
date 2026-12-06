@@ -6,7 +6,7 @@ Network release and a backup refuses to restore into an older controller.
 
 The standalone package strips the UOS-only code: the gRPC/protobuf/kotlin
 jars and the unifi-core proto stubs under com/unifi/**. Those are carried
-over from the bundled Spring Boot fat jar into lib/extra/, which the s6 run
+over from the bundled Spring Boot fat jar into lib/extra/, which the rcd run
 script adds to the classpath. Nothing else from the old build is reused:
 its obfuscated class names differ per build and Spring's component scan
 would instantiate stale beans.

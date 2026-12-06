@@ -1,0 +1,118 @@
+#!/bin/sh
+# FreeBSD native install wrapper for Linuxulator callers (unifi-core calls
+# `install --directory --owner <uid> --group <gid> <path>`).
+# GNU coreutils `install --directory` walks from `/` calling mkdir("/data"),
+# which under Linuxulator creates /compat/linux/data and shadows the /data
+# volume. Translating GNU options to FreeBSD's native install (copied to
+# /usr/libexec/uos-bsd-install so Linuxulator does not loop back into
+# /compat/linux/usr/bin/install) keeps all writes on the native /data mount.
+
+BSD_INSTALL=/usr/libexec/uos-bsd-install
+create_parents=0
+dir_mode=0
+target_dir=""
+parse_opts=1
+
+n=$#
+i=0
+while [ "$i" -lt "$n" ]; do
+    a="$1"
+    shift
+    i=$((i + 1))
+
+    if [ "$parse_opts" = 0 ]; then
+        set -- "$@" "$a"
+        continue
+    fi
+
+    case "$a" in
+        --)
+            parse_opts=0
+            set -- "$@" --
+            ;;
+        -d|--directory)
+            dir_mode=1
+            set -- "$@" -d
+            ;;
+        -D)
+            create_parents=1
+            ;;
+        --owner)
+            if [ "$i" -lt "$n" ]; then
+                val="$1"; shift; i=$((i + 1))
+                set -- "$@" -o "$val"
+            else
+                set -- "$@" -o
+            fi
+            ;;
+        --owner=*)
+            set -- "$@" -o "${a#--owner=}"
+            ;;
+        --group)
+            if [ "$i" -lt "$n" ]; then
+                val="$1"; shift; i=$((i + 1))
+                set -- "$@" -g "$val"
+            else
+                set -- "$@" -g
+            fi
+            ;;
+        --group=*)
+            set -- "$@" -g "${a#--group=}"
+            ;;
+        --mode)
+            if [ "$i" -lt "$n" ]; then
+                val="$1"; shift; i=$((i + 1))
+                set -- "$@" -m "$val"
+            else
+                set -- "$@" -m
+            fi
+            ;;
+        --mode=*)
+            set -- "$@" -m "${a#--mode=}"
+            ;;
+        --preserve-timestamps)
+            set -- "$@" -p
+            ;;
+        --verbose)
+            set -- "$@" -v
+            ;;
+        --strip)
+            set -- "$@" -s
+            ;;
+        -t|--target-directory)
+            if [ "$i" -lt "$n" ]; then
+                target_dir="$1"; shift; i=$((i + 1))
+            fi
+            ;;
+        --target-directory=*)
+            target_dir="${a#--target-directory=}"
+            ;;
+        -T|--no-target-directory)
+            # FreeBSD install -T means tags; drop GNU no-target-directory
+            ;;
+        *)
+            set -- "$@" "$a"
+            ;;
+    esac
+done
+
+if [ -n "$target_dir" ]; then
+    set -- "$@" "$target_dir"
+fi
+
+if [ "$create_parents" = 1 ] && [ "$dir_mode" = 0 ]; then
+    if [ -n "$target_dir" ]; then
+        "$BSD_INSTALL" -d "$target_dir" || exit $?
+    else
+        last=""
+        for arg in "$@"; do
+            last="$arg"
+        done
+        if [ -n "$last" ]; then
+            parent=$(dirname "$last")
+            "$BSD_INSTALL" -d "$parent" || exit $?
+        fi
+    fi
+fi
+
+exec "$BSD_INSTALL" "$@"

@@ -21,8 +21,9 @@ LABEL org.opencontainers.image.title="UniFi OS Server" \
     org.opencontainers.image.licenses="Proprietary" \
     org.opencontainers.image.vendor="daemonless" \
     org.opencontainers.image.authors="daemonless" \
+    io.daemonless.port="443" \
     io.daemonless.arch="${FREEBSD_ARCH}" \
-    io.daemonless.category="Network" \
+    io.daemonless.category="Networking" \
     io.daemonless.upstream-url="${UPSTREAM_URL}" \
     io.daemonless.upstream-jq='._embedded.firmware[] | select(.platform=="linux-x64") | .version | ltrimstr("v")' \
     io.daemonless.healthcheck-url="${HEALTHCHECK_ENDPOINT}"
@@ -34,10 +35,11 @@ LABEL org.opencontainers.image.title="UniFi OS Server" \
 # - openjdk25-headless: UniFi Network application (ace.jar classfile 69)
 # - python3: Used during build to extract OCI layers
 ARG PACKAGES="linux_base-rl9 postgresql14-server mongodb70 nginx openjdk25-headless python3"
-RUN pkg update && \
+RUN pkg-slim enable && \
+    pkg update && \
     pkg install -y ${PACKAGES} && \
     pkg clean -ay && \
-    rm -rf /var/cache/pkg/* /var/db/pkg/repos/*
+    rm -rf /var/cache/pkg/* /var/db/pkg/repos/* /var/db/pkg/repo-*.sqlite
 
 # Step 2: Enable Linux binary compatibility
 RUN if command -v sysrc >/dev/null 2>&1; then sysrc linux_enable=YES; fi && \
@@ -45,9 +47,11 @@ RUN if command -v sysrc >/dev/null 2>&1; then sysrc linux_enable=YES; fi && \
     (mount -t linprocfs linprocfs /compat/linux/proc 2>/dev/null || true) && \
     (mount -t linsysfs linsysfs /compat/linux/sys 2>/dev/null || true)
 
-# Step 3: Download UOS Server installer and extract OCI image layers.
-# uos-extract.py handles: embedded ZIP → image.tar → OCI layer extraction.
-# The COPY of root/ happens later, so we copy the script explicitly here first.
+# Steps 3-12: Download UOS Server installer, extract OCI image layers, copy
+# needed files into place, and remove the extracted rootfs in a SINGLE RUN layer.
+# Keeping extract + copy + rm in one RUN prevents /var/tmp/uos-rootfs (~3.3 GB)
+# from being committed as a zombie intermediate layer.
+# The COPY of root/ happens later, so we copy uos-extract.py explicitly here first.
 COPY root/usr/local/bin/uos-extract.py /usr/local/bin/uos-extract.py
 RUN API_RESPONSE=$(fetch -qo - "${UPSTREAM_URL}") && \
     UOS_VERSION=$(echo "$API_RESPONSE" | python3 -c 'import json,sys; fws=json.load(sys.stdin)["_embedded"]["firmware"]; print(next(f["version"] for f in fws if f["platform"]=="linux-x64").lstrip("v"))') && \
@@ -60,12 +64,8 @@ RUN API_RESPONSE=$(fetch -qo - "${UPSTREAM_URL}") && \
         echo "Using pre-downloaded installer at /var/tmp/uos-installer"; \
     fi && \
     python3 /usr/local/bin/uos-extract.py && \
-    rm /var/tmp/uos-installer 2>/dev/null || true
-
-# Steps 4-12: Install files from UOS rootfs and cleanup in a single layer.
-# Keeping extract + copy + rm in one RUN prevents the rootfs (~800MB) from
-# being committed as an intermediate layer.
-RUN \
+    rm -f /var/tmp/uos-installer && \
+    \
     # Linux shared libs for dbus-daemon (not in linux_base-rl9)
     mkdir -p /compat/linux/usr/lib64 && \
     cp /var/tmp/uos-rootfs/usr/lib/x86_64-linux-gnu/libsystemd.so.0* /compat/linux/usr/lib64/ && \
@@ -121,13 +121,21 @@ RUN \
         | tee /compat/linux/usr/local/bin/sudo /compat/linux/usr/bin/sudo /usr/local/bin/sudo > /dev/null && \
     chmod 755 /compat/linux/usr/local/bin/sudo /compat/linux/usr/bin/sudo /usr/local/bin/sudo && \
     \
+    # Make extracted Linux binaries and app/asset trees readable by bsd user
+    # (extracted 0700 root from UOS rootfs; nginx and services run as bsd)
+    chmod 755 /usr/local/bin/unifi-node /usr/local/bin/dbus-daemon /usr/local/bin/uos-agent \
+        /usr/local/bin/ulp-go-app /usr/local/bin/uid-agent-app && \
+    chmod -R o+rX /usr/share/unifi-core /usr/share/unifi-assets /usr/share/unifi \
+        /usr/lib/ulp-go /usr/lib/uid-agent && \
+    \
     # Cleanup — rootfs no longer needed
     rm -rf /var/tmp/uos-rootfs
 
 # Step 3b: Newer standalone Network release over the bundled one (backups refuse
 # to restore into an older controller). See uos-network-graft.py.
 COPY root/usr/local/bin/uos-network-graft.py /usr/local/bin/uos-network-graft.py
-RUN python3 /usr/local/bin/uos-network-graft.py
+RUN python3 /usr/local/bin/uos-network-graft.py && \
+    chmod -R o+rX /usr/share/unifi
 
 # Patch unifi-core for FreeBSD linuxulator runtime quirks
 RUN python3 -c 'import re; from pathlib import Path; p=Path("/usr/share/unifi-core/app/service.js"); s=p.read_text(); pat=re.compile(r"(\w+)\.installCrashHandler\((\w+\.join\(\w+\.logs\.dir,\"service\"\))\),\1\.setWorkersPoolsLimits_"); repl=r"(()=>{try{\1.installCrashHandler(\2)}catch(e){console.warn(`[unifi-core] disabled webrtc crash handler:`,e.message)}})(),\1.setWorkersPoolsLimits_"; s2,n=pat.subn(repl,s); assert n==1, "crash-handler pattern not found"; p.write_text(s2)'
@@ -163,19 +171,22 @@ RUN mkdir -p \
 # Preserve native nginx behind wrappers copied from root/.
 RUN mv /usr/local/sbin/nginx /usr/local/sbin/nginx.real
 
-# Copy s6 service scripts, ubnt-tools, nginx config, and health endpoint
+# Copy rcd service scripts, ubnt-tools, nginx config, and health endpoint
 COPY root/ /
 RUN chmod +x /daemonless/libexec/* /daemonless/init.d/*
 
-RUN chmod +x /usr/local/bin/ubnt-tools /usr/local/bin/ubnt-systool /usr/local/bin/nginx /usr/local/bin/uos-nginx-freebsd-fixups /usr/local/bin/uos-nginx-genconf /usr/local/bin/systemctl /usr/local/bin/uos /usr/local/sbin/nginx /healthz
+RUN chmod +x /usr/local/bin/ubnt-tools /usr/local/bin/ubnt-systool /usr/local/bin/nginx /usr/local/bin/uos-nginx-freebsd-fixups /usr/local/bin/uos-nginx-genconf /usr/local/bin/systemctl /usr/local/bin/uos /usr/local/bin/uos-install /usr/local/sbin/nginx /healthz
 
 # Linux compat copies — Linux ELF binaries exec these via linuxulator.
 # unifi-core (Linux ELF) resolves bare command names against its own PATH,
 # which under linuxulator maps to /compat/linux/usr/bin AND
 # /compat/linux/usr/local/bin depending on the specific caller — confirmed
 # via truss: linux_execve("/usr/bin/sudo", ...). Both locations must exist
-# for uos/systemctl too, or the app-install/restore flow fails with ENOENT.
+# for uos/systemctl/install too, or the app-install/restore flow fails with ENOENT
+# (and GNU install --directory would create /compat/linux/data, shadowing /data).
 RUN mkdir -p /compat/linux/usr/local/bin /compat/linux/usr/bin && \
+    cp /usr/bin/install /usr/libexec/uos-bsd-install && \
+    chmod 755 /usr/libexec/uos-bsd-install && \
     ln -sf /usr/local/bin/ubnt-tools /compat/linux/usr/local/bin/ubnt-tools && \
     ln -sf /usr/local/bin/ubnt-systool /compat/linux/usr/local/bin/ubnt-systool && \
     ln -sf /usr/local/bin/nginx /compat/linux/usr/local/bin/nginx && \
@@ -183,13 +194,18 @@ RUN mkdir -p /compat/linux/usr/local/bin /compat/linux/usr/bin && \
     cp /usr/local/bin/systemctl /compat/linux/usr/bin/systemctl && \
     cp /usr/local/bin/uos /compat/linux/usr/local/bin/uos && \
     cp /usr/local/bin/uos /compat/linux/usr/bin/uos && \
+    cp /usr/local/bin/uos-install /compat/linux/usr/local/bin/install && \
+    cp /usr/local/bin/uos-install /compat/linux/usr/bin/install && \
     chmod 755 /compat/linux/usr/local/bin/systemctl /compat/linux/usr/bin/systemctl \
-        /compat/linux/usr/local/bin/uos /compat/linux/usr/bin/uos
+        /compat/linux/usr/local/bin/uos /compat/linux/usr/bin/uos \
+        /compat/linux/usr/local/bin/install /compat/linux/usr/bin/install
 
 # UniFi OS Server ports:
-# 443   - HTTPS Web UI (unifi-core via nginx)
-# 8080  - UniFi device inform (unifi-network)
-# 8443  - UniFi HTTPS (unifi-network direct)
-# 6789  - Mobile throughput test
-# 3478/udp - STUN
-VOLUME /data /compat/linux/data
+# 443       - HTTPS Web UI (unifi-core via nginx)
+# 8080      - UniFi device inform (unifi-network)
+# 8443      - UniFi HTTPS (unifi-network direct)
+# 6789      - Mobile throughput test
+# 3478/udp  - STUN
+# 10001/udp - Device discovery (L2)
+EXPOSE 443 8080 8443 6789 3478/udp 10001/udp
+VOLUME /data
