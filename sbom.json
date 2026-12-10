@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-06T00:56:41Z",
+  "generated": "2026-12-10T11:40:45Z",
   "image": "unifi-os-server",
   "tags": {
     "latest": {
-      "app_version": "5.1.42",
+      "app_version": "6.0.24",
       "arch": "amd64",
-      "generated": "2026-12-06T00:53:51Z",
+      "generated": "2026-12-10T11:37:23Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -77,7 +77,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-kerberos-lib",
-            "version": "15.1"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -189,7 +189,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-runtime",
-            "version": "15.1p7"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -210,7 +210,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-utilities",
-            "version": "15.1p4"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -393,7 +393,7 @@
               "MIT"
             ],
             "name": "jq",
-            "version": "1.8.2"
+            "version": "1.8.2_1"
           },
           {
             "licenses": [
@@ -480,7 +480,7 @@
               "LGPL3+"
             ],
             "name": "libunistring",
-            "version": "1.4.2_1"
+            "version": "1.5"
           },
           {
             "licenses": [
@@ -542,14 +542,14 @@
               "BSD2CLAUSE"
             ],
             "name": "nginx",
-            "version": "1.30.8_4,3"
+            "version": "1.30.8_5,3"
           },
           {
             "licenses": [
               "BSD2CLAUSE"
             ],
             "name": "oniguruma",
-            "version": "6.9.10"
+            "version": "6.9.10_1"
           },
           {
             "licenses": [
@@ -643,7 +643,7 @@
           },
           {
             "licenses": [
-              "BSD3CLAUSE"
+              "BSD-3-Clause"
             ],
             "name": "snowballstemmer",
             "version": "3.2.0"
@@ -668,15 +668,10 @@
               "BSD3CLAUSE"
             ],
             "name": "zstd",
-            "version": "1.5.7_3"
+            "version": "1.6.0"
           }
         ],
         "go": [
-          {
-            "name": "github.com/Azure/go-ntlmssp",
-            "purl": "",
-            "version": "v0.0.0-20200615164410-66371956d46c"
-          },
           {
             "name": "github.com/GehirnInc/crypt",
             "purl": "",
@@ -693,39 +688,14 @@
             "version": "v0.0.0-20200528002341-535bb99d338b"
           },
           {
-            "name": "github.com/ThreeDotsLabs/watermill",
-            "purl": "",
-            "version": "v1.3.1"
-          },
-          {
-            "name": "github.com/Ubiquiti-UID/uid.lib.go-radius",
-            "purl": "",
-            "version": "v0.0.0-20220706025517-6b89920cb3a6"
-          },
-          {
-            "name": "github.com/Ubiquiti-UID/uid.wireguard",
-            "purl": "",
-            "version": "v0.0.0-20220923031907-9d5327664fed"
-          },
-          {
-            "name": "github.com/Ubiquiti-UID/unifi.lib.go-access/v2",
-            "purl": "",
-            "version": "v2.1.10-0.20251201075056-9562cbd821a1"
-          },
-          {
             "name": "github.com/Ubiquiti-UID/unifi.lib.go-binme",
             "purl": "",
-            "version": "v1.2.3"
-          },
-          {
-            "name": "github.com/Ubiquiti-UID/unifi.lib.go-cap",
-            "purl": "",
-            "version": "v1.0.1"
+            "version": "v1.2.4"
           },
           {
             "name": "github.com/Ubiquiti-UID/unifi.lib.go-closer",
             "purl": "",
-            "version": "v1.2.2"
+            "version": "v1.2.3"
           },
           {
             "name": "github.com/Ubiquiti-UID/unifi.lib.go-errors",
@@ -735,32 +705,17 @@
           {
             "name": "github.com/Ubiquiti-UID/unifi.lib.go-logger",
             "purl": "",
-            "version": "v1.0.2-0.20231008054340-0b05d57d4ec5"
+            "version": "v1.0.1"
           },
           {
             "name": "github.com/Ubiquiti-UID/unifi.lib.go-network-api",
             "purl": "",
-            "version": "v0.0.0-20260115084955-25d75ee7bbc6"
+            "version": "v0.0.0-20260401105545-5f1b6e395c65"
           },
           {
             "name": "github.com/Ubiquiti-UID/unifi.lib.go-resty/v2",
             "purl": "",
-            "version": "v2.3.2"
-          },
-          {
-            "name": "github.com/Ubiquiti-UID/unifi.lib.go-semver/v4",
-            "purl": "",
-            "version": "v4.1.2"
-          },
-          {
-            "name": "github.com/Ubiquiti-UID/unifi.lib.go-surgemq",
-            "purl": "",
-            "version": "v0.0.0-20220114142015-bc37a5436e92"
-          },
-          {
-            "name": "github.com/Ubiquiti-UID/unifi.lib.go-task",
-            "purl": "",
-            "version": "v1.0.3-0.20240305090355-da99e8e18e85"
+            "version": "v2.3.3-0.20240125025818-1068e45f7c6b"
           },
           {
             "name": "github.com/Ubiquiti-UID/unifi.lib.go-throttle",
@@ -770,7 +725,7 @@
           {
             "name": "github.com/Ubiquiti-UID/unifi.lib.go-ucp4",
             "purl": "",
-            "version": "v1.2.4-0.20231127105010-e13178c8d9d9"
+            "version": "v1.2.6"
           },
           {
             "name": "github.com/Ubiquiti-UID/unifi.lib.go-ulp-ladon",
@@ -785,12 +740,7 @@
           {
             "name": "github.com/Ubiquiti-UID/unifi.lib.go-uum",
             "purl": "",
-            "version": "v1.4.4-0.20250620090349-db27d5a04c0f"
-          },
-          {
-            "name": "github.com/Ubiquiti-UID/unifi.lib.go-zeroconf",
-            "purl": "",
-            "version": "v0.0.0-20220114141358-6d28af854e72"
+            "version": "v1.4.4-0.20241107085541-3b133b083fc0"
           },
           {
             "name": "github.com/ahmetb/go-linq/v3",
@@ -803,14 +753,9 @@
             "version": "v1.0.0"
           },
           {
-            "name": "github.com/antonmedv/expr",
-            "purl": "",
-            "version": "v1.15.3"
-          },
-          {
             "name": "github.com/asaskevich/EventBus",
             "purl": "",
-            "version": "v0.0.0-20200428142821-4fc0642a29f3"
+            "version": "v0.0.0-20200907212545-49d423059eef"
           },
           {
             "name": "github.com/asaskevich/govalidator",
@@ -835,7 +780,7 @@
           {
             "name": "github.com/bshuster-repo/logrus-logstash-hook",
             "purl": "",
-            "version": "v1.0.2"
+            "version": "v0.0.0-20180418140028-1e961e8e173c"
           },
           {
             "name": "github.com/cavaliercoder/grab",
@@ -843,19 +788,9 @@
             "version": "v2.0.0+incompatible"
           },
           {
-            "name": "github.com/cenkalti/backoff",
-            "purl": "",
-            "version": "v2.2.1+incompatible"
-          },
-          {
             "name": "github.com/cenkalti/backoff/v3",
             "purl": "",
             "version": "v3.2.2"
-          },
-          {
-            "name": "github.com/cenkalti/backoff/v4",
-            "purl": "",
-            "version": "v4.1.2"
           },
           {
             "name": "github.com/certifi/gocertifi",
@@ -865,7 +800,7 @@
           {
             "name": "github.com/cespare/xxhash/v2",
             "purl": "",
-            "version": "v2.2.0"
+            "version": "v2.3.0"
           },
           {
             "name": "github.com/chenyahui/gin-cache",
@@ -896,11 +831,6 @@
             "name": "github.com/cockroachdb/sentry-go",
             "purl": "",
             "version": "v0.6.1-cockroachdb.2"
-          },
-          {
-            "name": "github.com/davecgh/go-spew",
-            "purl": "",
-            "version": "v1.1.1"
           },
           {
             "name": "github.com/db-journey/migrate",
@@ -943,11 +873,6 @@
             "version": "v1.0.0"
           },
           {
-            "name": "github.com/eclipse/paho.mqtt.golang",
-            "purl": "",
-            "version": "v1.4.2"
-          },
-          {
             "name": "github.com/emirpasic/gods",
             "purl": "",
             "version": "v1.12.0"
@@ -955,17 +880,12 @@
           {
             "name": "github.com/fsnotify/fsnotify",
             "purl": "",
-            "version": "v1.4.9"
+            "version": "v1.9.0"
           },
           {
             "name": "github.com/gabriel-vasile/mimetype",
             "purl": "",
             "version": "v1.4.3"
-          },
-          {
-            "name": "github.com/gammazero/deque",
-            "purl": "",
-            "version": "v0.0.0-20190521012701-46e4ffb7a622"
           },
           {
             "name": "github.com/getsentry/raven-go",
@@ -980,12 +900,7 @@
           {
             "name": "github.com/gin-gonic/gin",
             "purl": "",
-            "version": "v1.7.7"
-          },
-          {
-            "name": "github.com/go-asn1-ber/asn1-ber",
-            "purl": "",
-            "version": "v1.5.1"
+            "version": "v1.10.1"
           },
           {
             "name": "github.com/go-echarts/go-echarts/v2",
@@ -996,11 +911,6 @@
             "name": "github.com/go-errors/errors",
             "purl": "",
             "version": "v1.4.2"
-          },
-          {
-            "name": "github.com/go-ldap/ldap/v3",
-            "purl": "",
-            "version": "v3.2.3"
           },
           {
             "name": "github.com/go-oauth2/oauth2/v4",
@@ -1015,7 +925,7 @@
           {
             "name": "github.com/go-openapi/errors",
             "purl": "",
-            "version": "v0.20.3"
+            "version": "v0.21.0"
           },
           {
             "name": "github.com/go-openapi/jsonpointer",
@@ -1045,7 +955,7 @@
           {
             "name": "github.com/go-openapi/strfmt",
             "purl": "",
-            "version": "v0.21.7"
+            "version": "v0.21.10"
           },
           {
             "name": "github.com/go-openapi/swag",
@@ -1060,17 +970,17 @@
           {
             "name": "github.com/go-playground/locales",
             "purl": "",
-            "version": "v0.13.0"
+            "version": "v0.14.1"
           },
           {
             "name": "github.com/go-playground/universal-translator",
             "purl": "",
-            "version": "v0.17.0"
+            "version": "v0.18.1"
           },
           {
             "name": "github.com/go-playground/validator/v10",
             "purl": "",
-            "version": "v10.4.1"
+            "version": "v10.21.0"
           },
           {
             "name": "github.com/go-redis/redis/v8",
@@ -1080,7 +990,7 @@
           {
             "name": "github.com/go-resty/resty/v2",
             "purl": "",
-            "version": "v2.3.0"
+            "version": "v2.7.0"
           },
           {
             "name": "github.com/go-sql-driver/mysql",
@@ -1103,19 +1013,14 @@
             "version": "v3.2.2+incompatible"
           },
           {
-            "name": "github.com/golang-jwt/jwt/v4",
-            "purl": "",
-            "version": "v4.5.0"
-          },
-          {
             "name": "github.com/golang-migrate/migrate/v4",
             "purl": "",
-            "version": "v4.15.2"
+            "version": "v4.10.0"
           },
           {
             "name": "github.com/golang/protobuf",
             "purl": "",
-            "version": "v1.5.2"
+            "version": "v1.5.4"
           },
           {
             "name": "github.com/golang/snappy",
@@ -1125,17 +1030,12 @@
           {
             "name": "github.com/google/go-cmp",
             "purl": "",
-            "version": "v0.5.9"
-          },
-          {
-            "name": "github.com/google/gopacket",
-            "purl": "",
-            "version": "v1.1.19"
+            "version": "v0.7.0"
           },
           {
             "name": "github.com/google/uuid",
             "purl": "",
-            "version": "v1.3.0"
+            "version": "v1.6.0"
           },
           {
             "name": "github.com/google/wire",
@@ -1145,7 +1045,7 @@
           {
             "name": "github.com/gorilla/websocket",
             "purl": "",
-            "version": "v1.4.2"
+            "version": "v1.5.3"
           },
           {
             "name": "github.com/grpc-ecosystem/grpc-gateway",
@@ -1190,12 +1090,17 @@
           {
             "name": "github.com/jackc/pgservicefile",
             "purl": "",
-            "version": "v0.0.0-20221227161230-091c0ba34f0a"
+            "version": "v0.0.0-20240606120523-5a60cdf6a761"
           },
           {
             "name": "github.com/jackc/pgx/v5",
             "purl": "",
-            "version": "v5.3.1"
+            "version": "v5.10.0"
+          },
+          {
+            "name": "github.com/jackc/puddle/v2",
+            "purl": "",
+            "version": "v2.2.2"
           },
           {
             "name": "github.com/jellydator/ttlcache/v2",
@@ -1223,14 +1128,9 @@
             "version": "v1.0.0"
           },
           {
-            "name": "github.com/josharian/native",
-            "purl": "",
-            "version": "v1.0.0"
-          },
-          {
             "name": "github.com/kr/pretty",
             "purl": "",
-            "version": "v0.3.0"
+            "version": "v0.3.1"
           },
           {
             "name": "github.com/kr/text",
@@ -1238,14 +1138,9 @@
             "version": "v0.2.0"
           },
           {
-            "name": "github.com/layeh/gopher-json",
-            "purl": "",
-            "version": "v0.0.0-20201124131017-552bb3c4c3bf"
-          },
-          {
             "name": "github.com/leodido/go-urn",
             "purl": "",
-            "version": "v1.2.0"
+            "version": "v1.4.0"
           },
           {
             "name": "github.com/lestrrat/go-file-rotatelogs",
@@ -1260,22 +1155,12 @@
           {
             "name": "github.com/lib/pq",
             "purl": "",
-            "version": "v1.10.7"
-          },
-          {
-            "name": "github.com/libp2p/go-netroute",
-            "purl": "",
-            "version": "v0.2.0"
-          },
-          {
-            "name": "github.com/lithammer/shortuuid/v3",
-            "purl": "",
-            "version": "v3.0.7"
+            "version": "v1.11.2"
           },
           {
             "name": "github.com/magiconair/properties",
             "purl": "",
-            "version": "v1.8.1"
+            "version": "v1.8.0"
           },
           {
             "name": "github.com/mailru/easyjson",
@@ -1285,27 +1170,7 @@
           {
             "name": "github.com/mattn/go-isatty",
             "purl": "",
-            "version": "v0.0.16"
-          },
-          {
-            "name": "github.com/mdlayher/genetlink",
-            "purl": "",
-            "version": "v1.2.0"
-          },
-          {
-            "name": "github.com/mdlayher/netlink",
-            "purl": "",
-            "version": "v1.6.0"
-          },
-          {
-            "name": "github.com/mdlayher/socket",
-            "purl": "",
-            "version": "v0.2.3"
-          },
-          {
-            "name": "github.com/miekg/dns",
-            "purl": "",
-            "version": "v1.1.28"
+            "version": "v0.0.20"
           },
           {
             "name": "github.com/mileusna/useragent",
@@ -1360,22 +1225,17 @@
           {
             "name": "github.com/pelletier/go-toml",
             "purl": "",
-            "version": "v1.9.3"
+            "version": "v1.2.0"
           },
           {
             "name": "github.com/pelletier/go-toml/v2",
             "purl": "",
-            "version": "v2.0.6"
+            "version": "v2.2.2"
           },
           {
             "name": "github.com/pkg/errors",
             "purl": "",
             "version": "v0.9.1"
-          },
-          {
-            "name": "github.com/pmezard/go-difflib",
-            "purl": "",
-            "version": "v1.0.0"
           },
           {
             "name": "github.com/rifflock/lfshook",
@@ -1390,7 +1250,7 @@
           {
             "name": "github.com/rogpeppe/go-internal",
             "purl": "",
-            "version": "v1.10.0"
+            "version": "v1.11.0"
           },
           {
             "name": "github.com/rs/cors",
@@ -1413,29 +1273,19 @@
             "version": "v3.21.11+incompatible"
           },
           {
-            "name": "github.com/shirou/gopsutil/v3",
-            "purl": "",
-            "version": "v3.21.2"
-          },
-          {
             "name": "github.com/sirupsen/logrus",
             "purl": "",
-            "version": "v1.8.1"
-          },
-          {
-            "name": "github.com/soongo/path-to-regexp",
-            "purl": "",
-            "version": "v1.6.3"
+            "version": "v1.10.2"
           },
           {
             "name": "github.com/spf13/afero",
             "purl": "",
-            "version": "v1.6.0"
+            "version": "v1.1.2"
           },
           {
             "name": "github.com/spf13/cast",
             "purl": "",
-            "version": "v1.3.0"
+            "version": "v1.3.1"
           },
           {
             "name": "github.com/spf13/jwalterweatherman",
@@ -1450,32 +1300,12 @@
           {
             "name": "github.com/spf13/viper",
             "purl": "",
-            "version": "v1.7.0"
+            "version": "v1.4.0"
           },
           {
             "name": "github.com/stretchr/testify",
             "purl": "",
-            "version": "v1.8.4"
-          },
-          {
-            "name": "github.com/subosito/gotenv",
-            "purl": "",
-            "version": "v1.2.0"
-          },
-          {
-            "name": "github.com/surge/glog",
-            "purl": "",
-            "version": "v0.0.0-20141108051140-2578deb2b95c"
-          },
-          {
-            "name": "github.com/surgemq/message",
-            "purl": "",
-            "version": "v0.0.0-20151017233315-2b7ca1ac6121"
-          },
-          {
-            "name": "github.com/surgemq/surgemq",
-            "purl": "",
-            "version": "v0.0.0-20181111185059-782e2da07805"
+            "version": "v1.12.1"
           },
           {
             "name": "github.com/syndtr/goleveldb",
@@ -1485,37 +1315,17 @@
           {
             "name": "github.com/tklauser/go-sysconf",
             "purl": "",
-            "version": "v0.3.4"
+            "version": "v0.3.11"
           },
           {
             "name": "github.com/tklauser/numcpus",
             "purl": "",
-            "version": "v0.2.1"
-          },
-          {
-            "name": "github.com/ubiquiti/unifi.lib.go-network-api",
-            "purl": "",
-            "version": "v0.0.0-20260716065620-2745d4df2c60"
+            "version": "v0.6.0"
           },
           {
             "name": "github.com/ugorji/go/codec",
             "purl": "",
-            "version": "v1.1.7"
-          },
-          {
-            "name": "github.com/ulule/limiter/v3",
-            "purl": "",
-            "version": "v3.9.0"
-          },
-          {
-            "name": "github.com/vishvananda/netlink",
-            "purl": "",
-            "version": "v1.1.1-0.20210330154013-f5de75959ad5"
-          },
-          {
-            "name": "github.com/vishvananda/netns",
-            "purl": "",
-            "version": "v0.0.0-20210104183010-2eb08e3e575f"
+            "version": "v1.2.12"
           },
           {
             "name": "github.com/vodkaslime/wildcard",
@@ -1528,29 +1338,14 @@
             "version": "v0.1.0"
           },
           {
-            "name": "github.com/yl2chen/cidranger",
-            "purl": "",
-            "version": "v1.0.2"
-          },
-          {
-            "name": "github.com/youmark/pkcs8",
-            "purl": "",
-            "version": "v0.0.0-20201027041543-1326539a0a0a"
-          },
-          {
-            "name": "github.com/yuin/gopher-lua",
-            "purl": "",
-            "version": "v1.1.0"
-          },
-          {
             "name": "go.mongodb.org/mongo-driver",
             "purl": "",
-            "version": "v1.11.3"
+            "version": "v1.17.9"
           },
           {
-            "name": "go.uber.org/atomic",
+            "name": "go.yaml.in/yaml/v3",
             "purl": "",
-            "version": "v1.7.0"
+            "version": "v3.0.5"
           },
           {
             "name": "go4.org/intern",
@@ -1565,77 +1360,62 @@
           {
             "name": "golang.org/x/crypto",
             "purl": "",
-            "version": "v0.20.0"
+            "version": "v0.55.0"
           },
           {
             "name": "golang.org/x/image",
             "purl": "",
-            "version": "v0.0.0-20190802002840-cff245a6509b"
+            "version": "v0.45.0"
           },
           {
             "name": "golang.org/x/mod",
             "purl": "",
-            "version": "v0.20.0"
+            "version": "v0.38.0"
           },
           {
             "name": "golang.org/x/net",
             "purl": "",
-            "version": "v0.21.0"
+            "version": "v0.58.0"
           },
           {
             "name": "golang.org/x/sync",
             "purl": "",
-            "version": "v0.1.0"
+            "version": "v0.22.0"
           },
           {
             "name": "golang.org/x/sys",
             "purl": "",
-            "version": "v0.17.0"
+            "version": "v0.47.0"
           },
           {
             "name": "golang.org/x/text",
             "purl": "",
-            "version": "v0.14.0"
+            "version": "v0.41.0"
           },
           {
             "name": "golang.org/x/time",
             "purl": "",
-            "version": "v0.0.0-20220224211638-0e9765cccd65"
+            "version": "v0.3.0"
           },
           {
             "name": "golang.org/x/tools",
             "purl": "",
-            "version": "v0.21.0"
-          },
-          {
-            "name": "golang.zx2c4.com/go118/netip",
-            "purl": "",
-            "version": "v0.0.0-20211111135330-a4a02eeacf9d"
-          },
-          {
-            "name": "golang.zx2c4.com/wireguard/wgctrl",
-            "purl": "",
-            "version": "v0.0.0-20220504211119-3d4a969bb56b"
+            "version": "v0.48.0"
           },
           {
             "name": "google.golang.org/genproto",
             "purl": "",
-            "version": "v0.0.0-20220314164441-57ef72a4c106"
+            "version": "v0.0.0-20200911024640-645f7a48b24f"
           },
           {
             "name": "google.golang.org/grpc",
             "purl": "",
-            "version": "v1.45.0"
+            "version": "v1.83.2"
           },
           {
             "name": "google.golang.org/protobuf",
             "purl": "",
-            "version": "v1.27.1"
-          },
-          {
-            "name": "gopkg.in/ini.v1",
-            "purl": "",
-            "version": "v1.51.0"
+            "version": "v1.36.12"
           },
           {
             "name": "gopkg.in/jeevatkm/go-model.v1",
@@ -1680,7 +1460,7 @@
           {
             "name": "gorm.io/driver/postgres",
             "purl": "",
-            "version": "v1.5.2"
+            "version": "v1.5.0"
           },
           {
             "name": "gorm.io/gen",
@@ -1690,7 +1470,7 @@
           {
             "name": "gorm.io/gorm",
             "purl": "",
-            "version": "v1.25.1"
+            "version": "v1.25.5"
           },
           {
             "name": "gorm.io/hints",
@@ -1708,47 +1488,27 @@
             "version": "v0.0.0-20230525184311-b8eac61e914a"
           },
           {
-            "name": "layeh.com/gopher-luar",
-            "purl": "",
-            "version": "v1.0.11"
-          },
-          {
-            "name": "layeh.com/radius",
-            "purl": "",
-            "version": "v0.0.0-20201203135236-838e26d0c9be"
-          },
-          {
             "name": "stdlib",
             "purl": "",
-            "version": "v1.20.6"
-          },
-          {
-            "name": "uid-agent-be",
-            "purl": "",
-            "version": ""
+            "version": "v1.26.10"
           },
           {
             "name": "unifi-ulp-be",
             "purl": "",
-            "version": ""
+            "version": "v1.14.11-0.20261103111531-acbf378f3b0e"
           },
           {
             "name": "xorm.io/builder",
             "purl": "",
-            "version": "v0.3.13"
+            "version": "v0.3.11-0.20220531020008-1bd24a7dc978"
           },
           {
             "name": "xorm.io/xorm",
             "purl": "",
-            "version": "v1.3.8"
+            "version": "v1.0.3-godror"
           }
         ],
         "java": [
-          {
-            "name": "ca.ryangreen:apigateway-generic-java-sdk",
-            "purl": "",
-            "version": "1.3"
-          },
           {
             "name": "ch.qos.logback.access:logback-access-common",
             "purl": "",
@@ -1768,16 +1528,6 @@
             "name": "ch.qos.logback:logback-core",
             "purl": "",
             "version": "1.5.32"
-          },
-          {
-            "name": "com.amazonaws:aws-iot-device-sdk-java",
-            "purl": "",
-            "version": "1.2.0"
-          },
-          {
-            "name": "com.amazonaws:aws-java-sdk-core",
-            "purl": "",
-            "version": "1.12.777"
           },
           {
             "name": "com.eclipsesource.minimal-json:minimal-json",
@@ -2150,16 +1900,6 @@
             "version": "2.0.1"
           },
           {
-            "name": "joda-time:joda-time",
-            "purl": "",
-            "version": "2.12.7"
-          },
-          {
-            "name": "net.i2p.crypto:eddsa",
-            "purl": "",
-            "version": "0.3.0"
-          },
-          {
             "name": "net.java.dev.jna:jna",
             "purl": "",
             "version": "5.12.1"
@@ -2320,11 +2060,6 @@
             "version": "2.0.5"
           },
           {
-            "name": "org.eclipse.paho:org.eclipse.paho.client.mqttv3",
-            "purl": "",
-            "version": "1.1.0"
-          },
-          {
             "name": "org.glassfish.jaxb:jaxb-core",
             "purl": "",
             "version": "4.0.6"
@@ -2388,11 +2123,6 @@
             "name": "org.jgrapht:jgrapht-ext",
             "purl": "",
             "version": "1.0.1"
-          },
-          {
-            "name": "org.json:json",
-            "purl": "",
-            "version": "20231013"
           },
           {
             "name": "org.jspecify:jspecify",
@@ -2480,54 +2210,9 @@
             "version": "3.5.14"
           },
           {
-            "name": "org.springframework.boot:spring-boot-starter",
+            "name": "org.springframework.boot:spring-boot-jarmode-tools",
             "purl": "",
-            "version": "3.5.14"
-          },
-          {
-            "name": "org.springframework.boot:spring-boot-starter-data-jdbc",
-            "purl": "",
-            "version": "3.5.14"
-          },
-          {
-            "name": "org.springframework.boot:spring-boot-starter-data-mongodb",
-            "purl": "",
-            "version": "3.5.14"
-          },
-          {
-            "name": "org.springframework.boot:spring-boot-starter-jdbc",
-            "purl": "",
-            "version": "3.5.14"
-          },
-          {
-            "name": "org.springframework.boot:spring-boot-starter-json",
-            "purl": "",
-            "version": "3.5.14"
-          },
-          {
-            "name": "org.springframework.boot:spring-boot-starter-logging",
-            "purl": "",
-            "version": "3.5.14"
-          },
-          {
-            "name": "org.springframework.boot:spring-boot-starter-tomcat",
-            "purl": "",
-            "version": "3.5.14"
-          },
-          {
-            "name": "org.springframework.boot:spring-boot-starter-validation",
-            "purl": "",
-            "version": "3.5.14"
-          },
-          {
-            "name": "org.springframework.boot:spring-boot-starter-web",
-            "purl": "",
-            "version": "3.5.14"
-          },
-          {
-            "name": "org.springframework.boot:spring-boot-starter-websocket",
-            "purl": "",
-            "version": "3.5.14"
+            "version": "3.5.12"
           },
           {
             "name": "org.springframework.data:spring-data-commons",
@@ -2674,107 +2359,102 @@
           {
             "name": "@aws-sdk/client-route-53",
             "purl": "",
-            "version": "3.943.0"
-          },
-          {
-            "name": "@aws-sdk/client-sso",
-            "purl": "",
-            "version": "3.943.0"
+            "version": "3.1019.0"
           },
           {
             "name": "@aws-sdk/core",
             "purl": "",
-            "version": "3.943.0"
+            "version": "3.973.25"
           },
           {
             "name": "@aws-sdk/credential-provider-env",
             "purl": "",
-            "version": "3.943.0"
+            "version": "3.972.23"
           },
           {
             "name": "@aws-sdk/credential-provider-http",
             "purl": "",
-            "version": "3.943.0"
+            "version": "3.972.25"
           },
           {
             "name": "@aws-sdk/credential-provider-ini",
             "purl": "",
-            "version": "3.943.0"
+            "version": "3.972.26"
           },
           {
             "name": "@aws-sdk/credential-provider-login",
             "purl": "",
-            "version": "3.943.0"
+            "version": "3.972.26"
           },
           {
             "name": "@aws-sdk/credential-provider-node",
             "purl": "",
-            "version": "3.943.0"
+            "version": "3.972.27"
           },
           {
             "name": "@aws-sdk/credential-provider-process",
             "purl": "",
-            "version": "3.943.0"
+            "version": "3.972.23"
           },
           {
             "name": "@aws-sdk/credential-provider-sso",
             "purl": "",
-            "version": "3.943.0"
+            "version": "3.972.26"
           },
           {
             "name": "@aws-sdk/credential-provider-web-identity",
             "purl": "",
-            "version": "3.943.0"
+            "version": "3.972.26"
           },
           {
             "name": "@aws-sdk/middleware-host-header",
             "purl": "",
-            "version": "3.936.0"
+            "version": "3.972.8"
           },
           {
             "name": "@aws-sdk/middleware-logger",
             "purl": "",
-            "version": "3.936.0"
+            "version": "3.972.8"
           },
           {
             "name": "@aws-sdk/middleware-recursion-detection",
             "purl": "",
-            "version": "3.936.0"
+            "version": "3.972.9"
           },
           {
             "name": "@aws-sdk/middleware-sdk-route53",
             "purl": "",
-            "version": "3.936.0"
+            "version": "3.972.10"
           },
           {
             "name": "@aws-sdk/middleware-user-agent",
             "purl": "",
-            "version": "3.943.0"
+            "version": "3.972.26"
           },
           {
             "name": "@aws-sdk/nested-clients",
             "purl": "",
-            "version": "3.943.0"
+            "version": "3.996.16"
           },
           {
             "name": "@aws-sdk/region-config-resolver",
             "purl": "",
-            "version": "3.936.0"
+            "version": "3.972.10"
           },
           {
             "name": "@aws-sdk/token-providers",
             "purl": "",
-            "version": "3.943.0"
+            "version": "3.1019.0"
           },
           {
             "name": "@aws-sdk/types",
             "purl": "",
-            "version": "3.887.0"
+            "version": "3.973.6"
           },
           {
             "name": "@aws-sdk/util-endpoints",
             "purl": "",
-            "version": "3.936.0"
+            "version": "3.996.5"
           },
           {
             "name": "@aws-sdk/util-locate-window",
@@ -2784,12 +2464,12 @@
           {
             "name": "@aws-sdk/util-user-agent-browser",
             "purl": "",
-            "version": "3.936.0"
+            "version": "3.972.8"
           },
           {
             "name": "@aws-sdk/util-user-agent-node",
             "purl": "",
-            "version": "3.943.0"
+            "version": "3.973.12"
           },
           {
             "name": "@aws-sdk/util-utf8-browser",
@@ -2799,12 +2479,12 @@
           {
             "name": "@aws-sdk/xml-builder",
             "purl": "",
-            "version": "3.930.0"
+            "version": "3.972.16"
           },
           {
             "name": "@aws/lambda-invoke-store",
             "purl": "",
-            "version": "0.2.1"
+            "version": "0.2.4"
           },
           {
             "name": "@babel/runtime",
@@ -2829,7 +2509,7 @@
           {
             "name": "@grpc/grpc-js",
             "purl": "",
-            "version": "1.14.1"
+            "version": "1.14.3"
           },
           {
             "name": "@grpc/proto-loader",
@@ -2845,16 +2525,6 @@
             "name": "@httptoolkit/websocket-stream",
             "purl": "",
             "version": "6.0.1"
-          },
-          {
-            "name": "@img/sharp-libvips-linux-x64",
-            "purl": "",
-            "version": "1.0.4"
-          },
-          {
-            "name": "@img/sharp-linux-x64",
-            "purl": "",
-            "version": "0.33.5"
           },
           {
             "name": "@isaacs/fs-minipass",
@@ -2892,9 +2562,14 @@
             "version": "2.0.1"
           },
           {
+            "name": "@msgpack/msgpack",
+            "purl": "",
+            "version": "3.1.3"
+          },
+          {
             "name": "@noble/hashes",
             "purl": "",
-            "version": "1.8.0"
+            "version": "2.0.1"
           },
           {
             "name": "@nornagon/put",
@@ -3039,37 +2714,37 @@
           {
             "name": "@smithy/abort-controller",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.12"
           },
           {
             "name": "@smithy/config-resolver",
             "purl": "",
-            "version": "4.4.3"
+            "version": "4.4.13"
           },
           {
             "name": "@smithy/core",
             "purl": "",
-            "version": "3.18.6"
+            "version": "3.23.12"
           },
           {
             "name": "@smithy/credential-provider-imds",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.12"
           },
           {
             "name": "@smithy/fetch-http-handler",
             "purl": "",
-            "version": "5.3.6"
+            "version": "5.3.15"
           },
           {
             "name": "@smithy/hash-node",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.12"
           },
           {
             "name": "@smithy/invalid-dependency",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.12"
           },
           {
             "name": "@smithy/is-array-buffer",
@@ -3079,102 +2754,102 @@
           {
             "name": "@smithy/middleware-content-length",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.12"
           },
           {
             "name": "@smithy/middleware-endpoint",
             "purl": "",
-            "version": "4.3.13"
+            "version": "4.4.27"
           },
           {
             "name": "@smithy/middleware-retry",
             "purl": "",
-            "version": "4.4.13"
+            "version": "4.4.44"
           },
           {
             "name": "@smithy/middleware-serde",
             "purl": "",
-            "version": "4.2.6"
+            "version": "4.2.15"
           },
           {
             "name": "@smithy/middleware-stack",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.12"
           },
           {
             "name": "@smithy/node-config-provider",
             "purl": "",
-            "version": "4.3.5"
+            "version": "4.3.12"
           },
           {
             "name": "@smithy/node-http-handler",
             "purl": "",
-            "version": "4.4.5"
+            "version": "4.5.0"
           },
           {
             "name": "@smithy/property-provider",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.12"
           },
           {
             "name": "@smithy/protocol-http",
             "purl": "",
-            "version": "5.3.5"
+            "version": "5.3.12"
           },
           {
             "name": "@smithy/querystring-builder",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.12"
           },
           {
             "name": "@smithy/querystring-parser",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.12"
           },
           {
             "name": "@smithy/service-error-classification",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.12"
           },
           {
             "name": "@smithy/shared-ini-file-loader",
             "purl": "",
-            "version": "4.4.0"
+            "version": "4.4.7"
           },
           {
             "name": "@smithy/signature-v4",
             "purl": "",
-            "version": "5.3.5"
+            "version": "5.3.12"
           },
           {
             "name": "@smithy/smithy-client",
             "purl": "",
-            "version": "4.9.9"
+            "version": "4.12.7"
           },
           {
             "name": "@smithy/types",
             "purl": "",
-            "version": "4.9.0"
+            "version": "4.13.1"
           },
           {
             "name": "@smithy/url-parser",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.12"
           },
           {
             "name": "@smithy/util-base64",
             "purl": "",
-            "version": "4.3.0"
+            "version": "4.3.2"
           },
           {
             "name": "@smithy/util-body-length-browser",
             "purl": "",
-            "version": "4.2.0"
+            "version": "4.2.2"
           },
           {
             "name": "@smithy/util-body-length-node",
             "purl": "",
-            "version": "4.2.1"
+            "version": "4.2.3"
           },
           {
             "name": "@smithy/util-buffer-from",
@@ -3184,47 +2859,47 @@
           {
             "name": "@smithy/util-config-provider",
             "purl": "",
-            "version": "4.2.0"
+            "version": "4.2.2"
           },
           {
             "name": "@smithy/util-defaults-mode-browser",
             "purl": "",
-            "version": "4.3.12"
+            "version": "4.3.43"
           },
           {
             "name": "@smithy/util-defaults-mode-node",
             "purl": "",
-            "version": "4.2.15"
+            "version": "4.2.47"
           },
           {
             "name": "@smithy/util-endpoints",
             "purl": "",
-            "version": "3.2.5"
+            "version": "3.3.3"
           },
           {
             "name": "@smithy/util-hex-encoding",
             "purl": "",
-            "version": "4.2.0"
+            "version": "4.2.2"
           },
           {
             "name": "@smithy/util-middleware",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.12"
           },
           {
             "name": "@smithy/util-retry",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.12"
           },
           {
             "name": "@smithy/util-stream",
             "purl": "",
-            "version": "4.5.6"
+            "version": "4.5.20"
           },
           {
             "name": "@smithy/util-uri-escape",
             "purl": "",
-            "version": "4.2.0"
+            "version": "4.2.2"
           },
           {
             "name": "@smithy/util-utf8",
@@ -3234,12 +2909,12 @@
           {
             "name": "@smithy/util-waiter",
             "purl": "",
-            "version": "4.2.5"
+            "version": "4.2.13"
           },
           {
             "name": "@smithy/uuid",
             "purl": "",
-            "version": "1.1.0"
+            "version": "1.1.2"
           },
           {
             "name": "@so-ric/colorspace",
@@ -3284,7 +2959,7 @@
           {
             "name": "@ubnt/uhd-setup",
             "purl": "",
-            "version": "5.1.26"
+            "version": "6.0.17"
           },
           {
             "name": "@ubnt/uisp-connector",
@@ -3294,12 +2969,12 @@
           {
             "name": "@ubnt/unifi-portal",
             "purl": "",
-            "version": "5.2.23-uos51.26"
+            "version": "5.9.13-uos60.13"
           },
           {
             "name": "@ubnt/unifi-protobufs",
             "purl": "",
-            "version": "0.115.0"
+            "version": "0.143.0"
           },
           {
             "name": "accepts",
@@ -3374,7 +3049,7 @@
           {
             "name": "axios",
             "purl": "",
-            "version": "1.12.2"
+            "version": "1.15.0"
           },
           {
             "name": "balanced-match",
@@ -3414,7 +3089,7 @@
           {
             "name": "brace-expansion",
             "purl": "",
-            "version": "1.1.12"
+            "version": "1.1.13"
           },
           {
             "name": "buffer",
@@ -3474,7 +3149,7 @@
           {
             "name": "color",
             "purl": "",
-            "version": "4.2.3"
+            "version": "5.0.3"
           },
           {
             "name": "color-convert",
@@ -3489,7 +3164,7 @@
           {
             "name": "color-string",
             "purl": "",
-            "version": "1.9.1"
+            "version": "2.1.4"
           },
           {
             "name": "colorette",
@@ -3524,12 +3199,12 @@
           {
             "name": "config",
             "purl": "",
-            "version": "4.1.1"
+            "version": "4.4.1"
           },
           {
             "name": "content-disposition",
             "purl": "",
-            "version": "0.5.4"
+            "version": "1.0.1"
           },
           {
             "name": "content-type",
@@ -3605,11 +3280,6 @@
             "name": "destroy",
             "purl": "",
             "version": "1.2.0"
-          },
-          {
-            "name": "detect-libc",
-            "purl": "",
-            "version": "2.1.0"
           },
           {
             "name": "dns-packet",
@@ -3717,9 +3387,14 @@
             "version": "3.1.3"
           },
           {
+            "name": "fast-xml-builder",
+            "purl": "",
+            "version": "1.1.4"
+          },
+          {
             "name": "fast-xml-parser",
             "purl": "",
-            "version": "5.2.5"
+            "version": "5.5.8"
           },
           {
             "name": "fecha",
@@ -3749,7 +3424,7 @@
           {
             "name": "form-data",
             "purl": "",
-            "version": "4.0.4"
+            "version": "4.0.5"
           },
           {
             "name": "formdata-polyfill",
@@ -3849,7 +3524,7 @@
           {
             "name": "helmet",
             "purl": "",
-            "version": "8.1.0"
+            "version": "8.2.0"
           },
           {
             "name": "help-me",
@@ -3917,11 +3592,6 @@
             "version": "2.2.0"
           },
           {
-            "name": "is-arrayish",
-            "purl": "",
-            "version": "0.3.4"
-          },
-          {
             "name": "is-core-module",
             "purl": "",
             "version": "2.16.1"
@@ -3979,7 +3649,7 @@
           {
             "name": "jsonwebtoken",
             "purl": "",
-            "version": "9.0.2"
+            "version": "9.0.3"
           },
           {
             "name": "just-diff",
@@ -3989,12 +3659,12 @@
           {
             "name": "jwa",
             "purl": "",
-            "version": "1.4.2"
+            "version": "2.0.1"
           },
           {
             "name": "jws",
             "purl": "",
-            "version": "3.2.3"
+            "version": "4.0.1"
           },
           {
             "name": "keygrip",
@@ -4009,7 +3679,7 @@
           {
             "name": "koa",
             "purl": "",
-            "version": "3.1.1"
+            "version": "3.2.0"
           },
           {
             "name": "koa-bodyparser",
@@ -4069,12 +3739,12 @@
           {
             "name": "lodash",
             "purl": "",
-            "version": "4.17.21"
+            "version": "4.17.23"
           },
           {
             "name": "lodash-es",
             "purl": "",
-            "version": "4.17.21"
+            "version": "4.17.23"
           },
           {
             "name": "lodash.camelcase",
@@ -4169,7 +3839,7 @@
           {
             "name": "minimatch",
             "purl": "",
-            "version": "3.1.2"
+            "version": "3.1.5"
           },
           {
             "name": "minimist",
@@ -4189,7 +3859,7 @@
           {
             "name": "mkdirp",
             "purl": "",
-            "version": "0.5.6"
+            "version": "1.0.4"
           },
           {
             "name": "mqtt",
@@ -4209,7 +3879,7 @@
           {
             "name": "multer",
             "purl": "",
-            "version": "2.0.2"
+            "version": "2.2.0"
           },
           {
             "name": "multicast-dns",
@@ -4249,22 +3919,17 @@
           {
             "name": "node-forge",
             "purl": "",
-            "version": "1.3.2"
+            "version": "1.4.0"
           },
           {
             "name": "nodemailer",
             "purl": "",
-            "version": "7.0.11"
+            "version": "8.0.4"
           },
           {
             "name": "number-allocator",
             "purl": "",
             "version": "1.0.14"
-          },
-          {
-            "name": "object-assign",
-            "purl": "",
-            "version": "4.1.1"
           },
           {
             "name": "object-inspect",
@@ -4289,7 +3954,7 @@
           {
             "name": "otpauth",
             "purl": "",
-            "version": "9.4.1"
+            "version": "9.5.0"
           },
           {
             "name": "p-queue",
@@ -4310,6 +3975,11 @@
             "name": "parseurl",
             "purl": "",
             "version": "1.3.3"
+          },
+          {
+            "name": "path-expression-matcher",
+            "purl": "",
+            "version": "1.2.0"
           },
           {
             "name": "path-is-absolute",
@@ -4334,17 +4004,17 @@
           {
             "name": "pg",
             "purl": "",
-            "version": "8.16.3"
+            "version": "8.20.0"
           },
           {
             "name": "pg-cloudflare",
             "purl": "",
-            "version": "1.2.7"
+            "version": "1.3.0"
           },
           {
             "name": "pg-connection-string",
             "purl": "",
-            "version": "2.6.2"
+            "version": "2.12.0"
           },
           {
             "name": "pg-int8",
@@ -4354,12 +4024,12 @@
           {
             "name": "pg-pool",
             "purl": "",
-            "version": "3.10.1"
+            "version": "3.13.0"
           },
           {
             "name": "pg-protocol",
             "purl": "",
-            "version": "1.10.3"
+            "version": "1.13.0"
           },
           {
             "name": "pg-types",
@@ -4444,7 +4114,7 @@
           {
             "name": "qs",
             "purl": "",
-            "version": "6.14.0"
+            "version": "6.15.0"
           },
           {
             "name": "raw-body",
@@ -4489,7 +4159,7 @@
           {
             "name": "resolve",
             "purl": "",
-            "version": "1.22.10"
+            "version": "1.22.11"
           },
           {
             "name": "resolve-from",
@@ -4534,7 +4204,7 @@
           {
             "name": "semver",
             "purl": "",
-            "version": "7.7.3"
+            "version": "7.7.4"
           },
           {
             "name": "set-cookie-parser",
@@ -4550,11 +4220,6 @@
             "name": "setprototypeof",
             "purl": "",
             "version": "1.1.0"
-          },
-          {
-            "name": "sharp",
-            "purl": "",
-            "version": "0.33.5"
           },
           {
             "name": "side-channel",
@@ -4575,11 +4240,6 @@
             "name": "side-channel-weakmap",
             "purl": "",
             "version": "1.0.2"
-          },
-          {
-            "name": "simple-swizzle",
-            "purl": "",
-            "version": "0.2.4"
           },
           {
             "name": "source-map",
@@ -4649,7 +4309,7 @@
           {
             "name": "strnum",
             "purl": "",
-            "version": "2.1.1"
+            "version": "2.2.2"
           },
           {
             "name": "supports-preserve-symlinks-flag",
@@ -4659,7 +4319,7 @@
           {
             "name": "tar",
             "purl": "",
-            "version": "7.5.2"
+            "version": "7.5.13"
           },
           {
             "name": "tarn",
@@ -4749,7 +4409,7 @@
           {
             "name": "unifi-core",
             "purl": "",
-            "version": "5.1.132-uosserver.1"
+            "version": "6.0.132"
           },
           {
             "name": "universalify",
@@ -4784,7 +4444,7 @@
           {
             "name": "winston",
             "purl": "",
-            "version": "3.18.3"
+            "version": "3.19.0"
           },
           {
             "name": "winston-transport",
@@ -4862,14 +4522,14 @@
       "summary": {
         "dotnet": 0,
         "freebsd": 92,
-        "go": 214,
-        "java": 181,
-        "node": 439,
+        "go": 167,
+        "java": 165,
+        "node": 434,
         "php": 0,
         "python": 1,
         "ruby": 0,
         "rust": 0,
-        "total": 927
+        "total": 859
       }
     }
   }
