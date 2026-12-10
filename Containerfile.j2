@@ -64,20 +64,23 @@ RUN API_RESPONSE=$(fetch -qo - "${UPSTREAM_URL}") && \
     python3 /usr/local/bin/uos-extract.py && \
     rm -f /var/tmp/uos-installer && \
     \
-    # Linux shared libs for dbus-daemon (not in linux_base-rl9)
-    mkdir -p /compat/linux/usr/lib64 && \
-    cp /var/tmp/uos-rootfs/usr/lib/x86_64-linux-gnu/libsystemd.so.0* /compat/linux/usr/lib64/ && \
-    cp /var/tmp/uos-rootfs/usr/lib/x86_64-linux-gnu/libapparmor.so.1 /compat/linux/usr/lib64/ && \
-    cp /var/tmp/uos-rootfs/usr/lib/x86_64-linux-gnu/liblz4.so.1 /compat/linux/usr/lib64/ && \
-    cp /var/tmp/uos-rootfs/usr/lib/x86_64-linux-gnu/libgcrypt.so.20 /compat/linux/usr/lib64/ && \
-    cp /var/tmp/uos-rootfs/usr/lib/x86_64-linux-gnu/libssl.so.1.1 /compat/linux/usr/lib64/ && \
-    cp /var/tmp/uos-rootfs/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1 /compat/linux/usr/lib64/ && \
-    cp /var/tmp/uos-rootfs/lib/x86_64-linux-gnu/libaudit.so.1 /compat/linux/usr/lib64/ && \
-    cp /var/tmp/uos-rootfs/lib/x86_64-linux-gnu/libcap-ng.so.0 /compat/linux/usr/lib64/ && \
-    cp /var/tmp/uos-rootfs/lib/x86_64-linux-gnu/libdbus-1.so.3 /compat/linux/usr/lib64/ && \
-    cp /var/tmp/uos-rootfs/lib/x86_64-linux-gnu/libexpat.so.1 /compat/linux/usr/lib64/ && \
-    cp /var/tmp/uos-rootfs/lib/x86_64-linux-gnu/liblzma.so.5 /compat/linux/usr/lib64/ && \
-    cp /var/tmp/uos-rootfs/lib/x86_64-linux-gnu/libgpg-error.so.0 /compat/linux/usr/lib64/ && \
+    # Linux shared libs for Debian trixie binaries (uos-agent, dbus-daemon, node24).
+    # FreeBSD's linux_base-rl9 ships glibc 2.34, while UOS 6.0+ requires glibc 2.39+.
+    # Replace the core glibc + runtime libs in /compat/linux/usr/lib64 with the
+    # matching Debian trixie copies from uos-rootfs (cp -fL dereferences symlinks).
+    mkdir -p /compat/linux/usr/lib64 /compat/linux/usr/lib /compat/linux/lib && \
+    for lib in \
+        ld-linux-x86-64.so.2 libc.so.6 libm.so.6 libdl.so.2 libpthread.so.0 \
+        librt.so.1 libresolv.so.2 libnss_dns.so.2 libnss_files.so.2 \
+        libgcc_s.so.1 libstdc++.so.6 \
+        libsystemd.so.0 libapparmor.so.1 liblz4.so.1 libgcrypt.so.20 \
+        libssl.so.3 libcrypto.so.3 libaudit.so.1 libcap-ng.so.0 \
+        libdbus-1.so.3 libexpat.so.1 liblzma.so.5 libgpg-error.so.0 \
+        libcap.so.2 libzstd.so.1 libz.so.1 libselinux.so.1 libpcre2-8.so.0; do \
+        cp -fL "/var/tmp/uos-rootfs/usr/lib/x86_64-linux-gnu/${lib}" /compat/linux/usr/lib64/; \
+    done && \
+    ln -sfn ../lib64 /compat/linux/usr/lib/x86_64-linux-gnu && \
+    rm -f /compat/linux/etc/ld.so.cache && \
     \
     # Linux binaries (run via linuxulator at runtime)
     # node24: unifi-core JS runtime; dbus-daemon: uos-agent IPC (session mode)
@@ -85,18 +88,16 @@ RUN API_RESPONSE=$(fetch -qo - "${UPSTREAM_URL}") && \
     cp /var/tmp/uos-rootfs/usr/bin/dbus-daemon /usr/local/bin/dbus-daemon && \
     cp /var/tmp/uos-rootfs/usr/bin/uos-agent /usr/local/bin/uos-agent && \
     \
-    # Go services (statically linked against glibc, run directly on FreeBSD)
+    # Go service (statically linked against glibc, runs directly on FreeBSD)
     cp /var/tmp/uos-rootfs/usr/sbin/ulp-go-app /usr/local/bin/ulp-go-app && \
-    cp /var/tmp/uos-rootfs/usr/sbin/uid-agent-app /usr/local/bin/uid-agent-app && \
     \
     # unifi-core app, assets, and dbus service definitions
     cp -r /var/tmp/uos-rootfs/usr/share/unifi-core /usr/share/ && \
     cp -r /var/tmp/uos-rootfs/usr/share/unifi-assets /usr/share/ && \
     cp -r /var/tmp/uos-rootfs/usr/share/dbus-1 /usr/share/ && \
     \
-    # ulp-go and uid-agent config/schema files
+    # ulp-go config/schema files
     cp -r /var/tmp/uos-rootfs/usr/lib/ulp-go /usr/lib/ && \
-    cp -r /var/tmp/uos-rootfs/usr/lib/uid-agent /usr/lib/ && \
     \
     # UniFi Network (ace.jar)
     mkdir -p /usr/share/unifi && \
@@ -104,10 +105,10 @@ RUN API_RESPONSE=$(fetch -qo - "${UPSTREAM_URL}") && \
     rm -f /usr/share/unifi/bin/mongod && \
     ln -s /usr/local/bin/mongod /usr/share/unifi/bin/mongod && \
     \
-    # OS metadata: unifi-core checks VERSION_CODENAME=bullseye and /usr/lib/version
-    echo "VERSION_CODENAME=bullseye" >> /compat/linux/etc/os-release && \
+    # OS metadata: unifi-core checks VERSION_CODENAME and /usr/lib/version
+    echo "VERSION_CODENAME=trixie" >> /compat/linux/etc/os-release && \
     UOS_VERSION=$(cat /app/version) && \
-    echo "UOSSERVER.unifi-os.v${UOS_VERSION}.bullseye.$(date +%y%m%d).$(date +%H%M)" > /usr/lib/version && \
+    echo "UOSSERVER.unifi-os.v${UOS_VERSION}.trixie.$(date +%y%m%d).$(date +%H%M)" > /usr/lib/version && \
     \
     # sudo stub: unifi-core calls "sudo -E -u unifi-core node ..."; we drop the flag.
     # Written to BOTH compat paths — truss confirmed the app-install/restore
@@ -122,9 +123,9 @@ RUN API_RESPONSE=$(fetch -qo - "${UPSTREAM_URL}") && \
     # Make extracted Linux binaries and app/asset trees readable by bsd user
     # (extracted 0700 root from UOS rootfs; nginx and services run as bsd)
     chmod 755 /usr/local/bin/unifi-node /usr/local/bin/dbus-daemon /usr/local/bin/uos-agent \
-        /usr/local/bin/ulp-go-app /usr/local/bin/uid-agent-app && \
+        /usr/local/bin/ulp-go-app && \
     chmod -R o+rX /usr/share/unifi-core /usr/share/unifi-assets /usr/share/unifi \
-        /usr/lib/ulp-go /usr/lib/uid-agent && \
+        /usr/lib/ulp-go && \
     \
     # Cleanup — rootfs no longer needed
     rm -rf /var/tmp/uos-rootfs
@@ -136,7 +137,7 @@ RUN python3 /usr/local/bin/uos-network-graft.py && \
     chmod -R o+rX /usr/share/unifi
 
 # Patch unifi-core for FreeBSD linuxulator runtime quirks
-RUN python3 -c 'import re; from pathlib import Path; p=Path("/usr/share/unifi-core/app/service.js"); s=p.read_text(); pat=re.compile(r"(\w+)\.installCrashHandler\((\w+\.join\(\w+\.logs\.dir,\"service\"\))\),\1\.setWorkersPoolsLimits_"); repl=r"(()=>{try{\1.installCrashHandler(\2)}catch(e){console.warn(`[unifi-core] disabled webrtc crash handler:`,e.message)}})(),\1.setWorkersPoolsLimits_"; s2,n=pat.subn(repl,s); assert n==1, "crash-handler pattern not found"; p.write_text(s2)'
+RUN python3 -c 'import re; from pathlib import Path; p=Path("/usr/share/unifi-core/app/service.js"); s=p.read_text(); pat=re.compile(r"(\w+)\.installCrashHandler\(([^)]+)\),\1\.setWorkersPoolsLimits_"); repl=r"(()=>{try{\1.installCrashHandler(\2)}catch(e){console.warn(`[unifi-core] disabled webrtc crash handler:`,e.message)}})(),\1.setWorkersPoolsLimits_"; s2,n=pat.subn(repl,s); assert n==1, "crash-handler pattern not found"; p.write_text(s2)'
 
 # Fix CSRF token delivery: auth.conf hands the browser its expected CSRF token via
 # the X-Csrf-Token response header, but reads it from $csrf_token_header — a variable
