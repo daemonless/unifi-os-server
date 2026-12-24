@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-10T11:40:45Z",
+  "generated": "2026-12-24T00:53:11Z",
   "image": "unifi-os-server",
   "tags": {
-    "latest": {
+    "latest-amd64": {
       "app_version": "6.0.24",
       "arch": "amd64",
-      "generated": "2026-12-10T11:37:23Z",
+      "generated": "2026-12-24T00:51:54Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -266,14 +266,14 @@
               "MPL20"
             ],
             "name": "ca_root_nss",
-            "version": "3.134"
+            "version": "3.135"
           },
           {
             "licenses": [
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0_1"
+            "version": "8.24.0"
           },
           {
             "licenses": [
@@ -407,7 +407,7 @@
               "APACHE20"
             ],
             "name": "lerc",
-            "version": "4.3.0"
+            "version": "4.3.1"
           },
           {
             "licenses": [
@@ -428,7 +428,7 @@
               "MIT"
             ],
             "name": "libffi",
-            "version": "3.8.2"
+            "version": "3.8.3"
           },
           {
             "licenses": [
@@ -528,7 +528,7 @@
               "SSPLv1"
             ],
             "name": "mongodb70",
-            "version": "7.0.48_1"
+            "version": "7.0.48_2"
           },
           {
             "licenses": [
@@ -542,7 +542,7 @@
               "BSD2CLAUSE"
             ],
             "name": "nginx",
-            "version": "1.30.8_5,3"
+            "version": "1.30.9_2,3"
           },
           {
             "licenses": [
@@ -563,7 +563,7 @@
               "BSD3CLAUSE"
             ],
             "name": "pcre2",
-            "version": "10.49_1"
+            "version": "10.50"
           },
           {
             "licenses": [
@@ -614,7 +614,7 @@
               "APACHE20"
             ],
             "name": "py312-packaging",
-            "version": "26.3"
+            "version": "26.4"
           },
           {
             "name": "python3",
@@ -646,7 +646,7 @@
               "BSD-3-Clause"
             ],
             "name": "snowballstemmer",
-            "version": "3.2.0"
+            "version": "3.2.1"
           },
           {
             "licenses": [
@@ -668,7 +668,7 @@
               "BSD3CLAUSE"
             ],
             "name": "zstd",
-            "version": "1.6.0"
+            "version": "1.6.0_1"
           }
         ],
         "go": [
@@ -1510,6 +1510,11 @@
         ],
         "java": [
           {
+            "name": "ca.ryangreen:apigateway-generic-java-sdk",
+            "purl": "",
+            "version": "1.3"
+          },
+          {
             "name": "ch.qos.logback.access:logback-access-common",
             "purl": "",
             "version": "2.0.12"
@@ -1528,6 +1533,16 @@
             "name": "ch.qos.logback:logback-core",
             "purl": "",
             "version": "1.5.32"
+          },
+          {
+            "name": "com.amazonaws:aws-iot-device-sdk-java",
+            "purl": "",
+            "version": "1.2.0"
+          },
+          {
+            "name": "com.amazonaws:aws-java-sdk-core",
+            "purl": "",
+            "version": "1.12.777"
           },
           {
             "name": "com.eclipsesource.minimal-json:minimal-json",
@@ -1900,6 +1915,11 @@
             "version": "2.0.1"
           },
           {
+            "name": "joda-time:joda-time",
+            "purl": "",
+            "version": "2.12.7"
+          },
+          {
             "name": "net.java.dev.jna:jna",
             "purl": "",
             "version": "5.12.1"
@@ -2060,6 +2080,11 @@
             "version": "2.0.5"
           },
           {
+            "name": "org.eclipse.paho:org.eclipse.paho.client.mqttv3",
+            "purl": "",
+            "version": "1.1.0"
+          },
+          {
             "name": "org.glassfish.jaxb:jaxb-core",
             "purl": "",
             "version": "4.0.6"
@@ -2123,6 +2148,11 @@
             "name": "org.jgrapht:jgrapht-ext",
             "purl": "",
             "version": "1.0.1"
+          },
+          {
+            "name": "org.json:json",
+            "purl": "",
+            "version": "20231013"
           },
           {
             "name": "org.jspecify:jspecify",
@@ -2210,9 +2240,54 @@
             "version": "3.5.14"
           },
           {
-            "name": "org.springframework.boot:spring-boot-jarmode-tools",
+            "name": "org.springframework.boot:spring-boot-starter",
             "purl": "",
-            "version": "3.5.12"
+            "version": "3.5.14"
+          },
+          {
+            "name": "org.springframework.boot:spring-boot-starter-data-jdbc",
+            "purl": "",
+            "version": "3.5.14"
+          },
+          {
+            "name": "org.springframework.boot:spring-boot-starter-data-mongodb",
+            "purl": "",
+            "version": "3.5.14"
+          },
+          {
+            "name": "org.springframework.boot:spring-boot-starter-jdbc",
+            "purl": "",
+            "version": "3.5.14"
+          },
+          {
+            "name": "org.springframework.boot:spring-boot-starter-json",
+            "purl": "",
+            "version": "3.5.14"
+          },
+          {
+            "name": "org.springframework.boot:spring-boot-starter-logging",
+            "purl": "",
+            "version": "3.5.14"
+          },
+          {
+            "name": "org.springframework.boot:spring-boot-starter-tomcat",
+            "purl": "",
+            "version": "3.5.14"
+          },
+          {
+            "name": "org.springframework.boot:spring-boot-starter-validation",
+            "purl": "",
+            "version": "3.5.14"
+          },
+          {
+            "name": "org.springframework.boot:spring-boot-starter-web",
+            "purl": "",
+            "version": "3.5.14"
+          },
+          {
+            "name": "org.springframework.boot:spring-boot-starter-websocket",
+            "purl": "",
+            "version": "3.5.14"
           },
           {
             "name": "org.springframework.data:spring-data-commons",
@@ -4512,7 +4587,7 @@
           {
             "name": "packaging",
             "purl": "",
-            "version": "26.3"
+            "version": "26.4"
           }
         ],
         "ruby": [],
@@ -4523,13 +4598,13 @@
         "dotnet": 0,
         "freebsd": 92,
         "go": 167,
-        "java": 165,
+        "java": 180,
         "node": 434,
         "php": 0,
         "python": 1,
         "ruby": 0,
         "rust": 0,
-        "total": 859
+        "total": 874
       }
     }
   }

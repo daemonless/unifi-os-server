@@ -113,6 +113,14 @@ Save the files above, then run `appjail-director up`.
 
 
 
+### Fjord
+
+Install and manage **UniFi OS Server** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install unifi-os-server
+```
+
 ### Bastille
 
 > [!WARNING]
@@ -153,7 +161,7 @@ Save as `bastille-compose.yml`, then run `bastille up`.
 | :--- | :--- | :--- |
 | `latest` | **Upstream Binary**. Built from official release. | Most users — recommended. |
 
-**Architectures:** amd64
+**Architectures:** amd64, aarch64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
 **Base:** FreeBSD 15
 
