@@ -4,6 +4,9 @@
 # Full reference: https://github.com/daemonless/dbuild
 
 build:
+  architectures:
+    - amd64
+    - aarch64
   variants:
     - tag: latest
       containerfile: Containerfile
@@ -21,7 +24,3 @@ cit:
   annotations:
     - org.freebsd.jail.allow.mlock=true
     - org.freebsd.jail.allow.sysvipc=true
-
-# Highly experimental: keep it out of the fjord catalog for now.
-fjord:
-  exclude: true

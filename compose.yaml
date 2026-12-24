@@ -9,6 +9,8 @@ x-daemonless:
   web_url: "https://ui.com/"
   user: "bsd"
   mlock: true
+  requires:
+    - linuxulator
   community: "Discord:https://discord.gg/Kb9tkhecZT"
 
   readme:
