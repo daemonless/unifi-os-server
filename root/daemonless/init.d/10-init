@@ -100,8 +100,10 @@ fi
 
 # Real UOS containers write this from the entrypoint (uos-entrypoint.sh);
 # unifi-core reads it for the firmware-platform identifier used in update
-# checks. "linux-x64" matches the platform key our own upstream-url query
-# uses for this same product/build.
+# checks. Matches the platform key our upstream-url query uses per arch.
 if [ ! -f /usr/lib/platform ]; then
-    echo "linux-x64" > /usr/lib/platform
+    case "$(uname -m)" in
+        arm64|aarch64) echo "linux-arm64" > /usr/lib/platform ;;
+        *) echo "linux-x64" > /usr/lib/platform ;;
+    esac
 fi

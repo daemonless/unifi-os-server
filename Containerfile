@@ -53,12 +53,18 @@ RUN if command -v sysrc >/dev/null 2>&1; then sysrc linux_enable=YES; fi && \
 # from being committed as a zombie intermediate layer.
 # The COPY of root/ happens later, so we copy uos-extract.py explicitly here first.
 COPY root/usr/local/bin/uos-extract.py /usr/local/bin/uos-extract.py
-RUN API_RESPONSE=$(fetch -qo - "${UPSTREAM_URL}") && \
-    UOS_VERSION=$(echo "$API_RESPONSE" | python3 -c 'import json,sys; fws=json.load(sys.stdin)["_embedded"]["firmware"]; print(next(f["version"] for f in fws if f["platform"]=="linux-x64").lstrip("v"))') && \
-    INSTALLER_URL=$(echo "$API_RESPONSE" | python3 -c 'import json,sys; fws=json.load(sys.stdin)["_embedded"]["firmware"]; print(next(f["_links"]["data"]["href"] for f in fws if f["platform"]=="linux-x64"))') && \
+COPY root/usr/local/bin/uos-network-graft.py /usr/local/bin/uos-network-graft.py
+RUN case "${FREEBSD_ARCH}" in \
+        aarch64) UOS_PLATFORM=linux-arm64; LINUX_TRIPLET=aarch64-linux-gnu; LD_LINUX=ld-linux-aarch64.so.1 ;; \
+        *)       UOS_PLATFORM=linux-x64;   LINUX_TRIPLET=x86_64-linux-gnu;  LD_LINUX=ld-linux-x86-64.so.2 ;; \
+    esac && \
+    export UOS_PLATFORM && \
+    API_RESPONSE=$(fetch -qo - "${UPSTREAM_URL}") && \
+    UOS_VERSION=$(echo "$API_RESPONSE" | python3 -c 'import json,os,sys; p=os.environ["UOS_PLATFORM"]; fws=json.load(sys.stdin)["_embedded"]["firmware"]; print(next(f["version"] for f in fws if f["platform"]==p).lstrip("v"))') && \
+    INSTALLER_URL=$(echo "$API_RESPONSE" | python3 -c 'import json,os,sys; p=os.environ["UOS_PLATFORM"]; fws=json.load(sys.stdin)["_embedded"]["firmware"]; print(next(f["_links"]["data"]["href"] for f in fws if f["platform"]==p))') && \
     mkdir -p /app && echo "${UOS_VERSION}" > /app/version && \
     if [ ! -f /var/tmp/uos-installer ]; then \
-        echo "Downloading UniFi OS Server ${UOS_VERSION}..." && \
+        echo "Downloading UniFi OS Server ${UOS_VERSION} (${UOS_PLATFORM})..." && \
         fetch -qo /var/tmp/uos-installer "${INSTALLER_URL}"; \
     else \
         echo "Using pre-downloaded installer at /var/tmp/uos-installer"; \
@@ -72,16 +78,19 @@ RUN API_RESPONSE=$(fetch -qo - "${UPSTREAM_URL}") && \
     # matching Debian trixie copies from uos-rootfs (cp -fL dereferences symlinks).
     mkdir -p /compat/linux/usr/lib64 /compat/linux/usr/lib /compat/linux/lib && \
     for lib in \
-        ld-linux-x86-64.so.2 libc.so.6 libm.so.6 libdl.so.2 libpthread.so.0 \
+        "${LD_LINUX}" libc.so.6 libm.so.6 libdl.so.2 libpthread.so.0 \
         librt.so.1 libresolv.so.2 libnss_dns.so.2 libnss_files.so.2 \
         libgcc_s.so.1 libstdc++.so.6 \
         libsystemd.so.0 libapparmor.so.1 liblz4.so.1 libgcrypt.so.20 \
         libssl.so.3 libcrypto.so.3 libaudit.so.1 libcap-ng.so.0 \
         libdbus-1.so.3 libexpat.so.1 liblzma.so.5 libgpg-error.so.0 \
         libcap.so.2 libzstd.so.1 libz.so.1 libselinux.so.1 libpcre2-8.so.0; do \
-        cp -fL "/var/tmp/uos-rootfs/usr/lib/x86_64-linux-gnu/${lib}" /compat/linux/usr/lib64/; \
+        cp -fL "/var/tmp/uos-rootfs/usr/lib/${LINUX_TRIPLET}/${lib}" /compat/linux/usr/lib64/; \
     done && \
-    ln -sfn ../lib64 /compat/linux/usr/lib/x86_64-linux-gnu && \
+    ln -sfn ../lib64 /compat/linux/usr/lib/${LINUX_TRIPLET} && \
+    if [ "${FREEBSD_ARCH}" = "aarch64" ]; then \
+        ln -sfn ../lib64/${LD_LINUX} /compat/linux/usr/lib/${LD_LINUX}; \
+    fi && \
     rm -f /compat/linux/etc/ld.so.cache && \
     \
     # Linux binaries (run via linuxulator at runtime)
@@ -122,21 +131,22 @@ RUN API_RESPONSE=$(fetch -qo - "${UPSTREAM_URL}") && \
         | tee /compat/linux/usr/local/bin/sudo /compat/linux/usr/bin/sudo /usr/local/bin/sudo > /dev/null && \
     chmod 755 /compat/linux/usr/local/bin/sudo /compat/linux/usr/bin/sudo /usr/local/bin/sudo && \
     \
-    # Make extracted Linux binaries and app/asset trees readable by bsd user
+    # Newer standalone Network release over the bundled one (backups refuse
+    # to restore into an older controller). Kept in the same RUN layer as the
+    # extract + chown so /usr/share/unifi (~279 MB) is never duplicated across
+    # OCI copy-on-write layers. See uos-network-graft.py.
+    python3 /usr/local/bin/uos-network-graft.py && \
+    \
+    # Make extracted Linux binaries and app/asset trees readable/owned by bsd
     # (extracted 0700 root from UOS rootfs; nginx and services run as bsd)
     chmod 755 /usr/local/bin/unifi-node /usr/local/bin/dbus-daemon /usr/local/bin/uos-agent \
         /usr/local/bin/ulp-go-app && \
     chmod -R o+rX /usr/share/unifi-core /usr/share/unifi-assets /usr/share/unifi \
         /usr/lib/ulp-go && \
+    chown -R bsd:bsd /usr/share/unifi /usr/share/unifi-assets && \
     \
-    # Cleanup — rootfs no longer needed
-    rm -rf /var/tmp/uos-rootfs
-
-# Step 3b: Newer standalone Network release over the bundled one (backups refuse
-# to restore into an older controller). See uos-network-graft.py.
-COPY root/usr/local/bin/uos-network-graft.py /usr/local/bin/uos-network-graft.py
-RUN python3 /usr/local/bin/uos-network-graft.py && \
-    chmod -R o+rX /usr/share/unifi
+    # Cleanup — rootfs and extracted OCI layer staging dir no longer needed
+    rm -rf /var/tmp/uos-rootfs /var/tmp/uos-layers /tmp/*
 
 # Patch unifi-core for FreeBSD linuxulator runtime quirks
 RUN python3 -c 'import re; from pathlib import Path; p=Path("/usr/share/unifi-core/app/service.js"); s=p.read_text(); pat=re.compile(r"(\w+)\.installCrashHandler\(([^)]+)\),\1\.setWorkersPoolsLimits_"); repl=r"(()=>{try{\1.installCrashHandler(\2)}catch(e){console.warn(`[unifi-core] disabled webrtc crash handler:`,e.message)}})(),\1.setWorkersPoolsLimits_"; s2,n=pat.subn(repl,s); assert n==1, "crash-handler pattern not found"; p.write_text(s2)'
@@ -165,9 +175,7 @@ RUN mkdir -p \
         /run/dbus && \
     chown -R bsd:bsd \
         /data \
-        /run/dbus \
-        /usr/share/unifi \
-        /usr/share/unifi-assets
+        /run/dbus
 
 # Preserve native nginx behind wrappers copied from root/.
 RUN mv /usr/local/sbin/nginx /usr/local/sbin/nginx.real
