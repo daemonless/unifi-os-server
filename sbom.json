@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-24T00:53:11Z",
+  "generated": "2026-12-27T12:01:27Z",
   "image": "unifi-os-server",
   "tags": {
     "latest-amd64": {
       "app_version": "6.0.24",
       "arch": "amd64",
-      "generated": "2026-12-24T00:51:54Z",
+      "generated": "2026-12-27T12:00:11Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -386,7 +386,7 @@
               "ZLIB"
             ],
             "name": "jpeg-turbo",
-            "version": "3.2.1_1"
+            "version": "3.2.2"
           },
           {
             "licenses": [
@@ -457,7 +457,7 @@
               "MIT"
             ],
             "name": "libnghttp2",
-            "version": "1.71.0_1"
+            "version": "1.72.0"
           },
           {
             "licenses": [
@@ -542,7 +542,7 @@
               "BSD2CLAUSE"
             ],
             "name": "nginx",
-            "version": "1.30.9_2,3"
+            "version": "1.30.9_3,3"
           },
           {
             "licenses": [
@@ -578,14 +578,14 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.4"
+            "version": "2.10.0"
           },
           {
             "licenses": [
               "BSD2CLAUSE"
             ],
             "name": "pkg-slim",
-            "version": "0.1.3"
+            "version": "0.1.4"
           },
           {
             "licenses": [
