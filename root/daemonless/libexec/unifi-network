@@ -14,8 +14,10 @@ until nc -z 127.0.0.1 11051 2>/dev/null; do
     sleep 3
 done
 
-# Persistent data directories (on /data volume)
-mkdir -p /data/unifi/logs /data/unifi/run
+# Persistent data directories (on /data volume).
+# UOS 6.0 symlinks /usr/share/unifi/data -> /data/unifi/data; pre-creating
+# data/db and data/backup prevents first-boot keystore and .unf restore failures.
+mkdir -p /data/unifi/data /data/unifi/data/db /data/unifi/data/backup /data/unifi/logs /data/unifi/run
 
 # ace.jar symlinks: /usr/share/unifi/{data,logs,run} -> /var/{lib,log,run}/unifi
 # Redirect those to /data/unifi for persistent storage

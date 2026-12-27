@@ -3,7 +3,7 @@ FROM ghcr.io/daemonless/base-rcd:${BASE_VERSION}
 
 ARG FREEBSD_ARCH=amd64
 ARG UPSTREAM_URL="https://fw-update.ui.com/api/firmware-latest?filter=eq~~product~~unifi-os-server&filter=eq~~channel~~release"
-ARG HEALTHCHECK_ENDPOINT="https://localhost:443/api/2.0/login"
+ARG HEALTHCHECK_ENDPOINT="https://localhost:443/api/system"
 
 ENV HEALTHCHECK_URL="${HEALTHCHECK_ENDPOINT}"
 
@@ -182,15 +182,16 @@ RUN mv /usr/local/sbin/nginx /usr/local/sbin/nginx.real
 COPY root/ /
 RUN chmod +x /daemonless/libexec/* /daemonless/init.d/*
 
-RUN chmod +x /usr/local/bin/ubnt-tools /usr/local/bin/ubnt-systool /usr/local/bin/nginx /usr/local/bin/uos-nginx-freebsd-fixups /usr/local/bin/uos-nginx-genconf /usr/local/bin/systemctl /usr/local/bin/uos /usr/local/bin/uos-install /usr/local/sbin/nginx /healthz
+RUN chmod +x /usr/local/bin/ubnt-tools /usr/local/bin/ubnt-systool /usr/local/bin/nginx /usr/local/bin/uos-nginx-freebsd-fixups /usr/local/bin/uos-nginx-genconf /usr/local/bin/systemctl /usr/local/bin/uos /usr/local/bin/uos-install /usr/local/bin/uos-ping /usr/local/sbin/nginx /healthz
 
 # Linux compat copies — Linux ELF binaries exec these via linuxulator.
 # unifi-core (Linux ELF) resolves bare command names against its own PATH,
 # which under linuxulator maps to /compat/linux/usr/bin AND
 # /compat/linux/usr/local/bin depending on the specific caller — confirmed
 # via truss: linux_execve("/usr/bin/sudo", ...). Both locations must exist
-# for uos/systemctl/install too, or the app-install/restore flow fails with ENOENT
-# (and GNU install --directory would create /compat/linux/data, shadowing /data).
+# for uos/systemctl/install/ping too, or the app-install/restore flow fails
+# with ENOENT (GNU install --directory would also shadow /data, and FreeBSD
+# /sbin/ping leaves a libcasper <defunct> zygote inside jails).
 RUN mkdir -p /compat/linux/usr/local/bin /compat/linux/usr/bin && \
     cp /usr/bin/install /usr/libexec/uos-bsd-install && \
     chmod 755 /usr/libexec/uos-bsd-install && \
@@ -203,9 +204,14 @@ RUN mkdir -p /compat/linux/usr/local/bin /compat/linux/usr/bin && \
     cp /usr/local/bin/uos /compat/linux/usr/bin/uos && \
     cp /usr/local/bin/uos-install /compat/linux/usr/local/bin/install && \
     cp /usr/local/bin/uos-install /compat/linux/usr/bin/install && \
+    cp /usr/local/bin/uos-ping /compat/linux/usr/local/bin/ping && \
+    cp /usr/local/bin/uos-ping /compat/linux/usr/bin/ping && \
+    ln -sf /usr/local/bin/uos-ping /usr/local/bin/ping && \
+    ln -sf /usr/local/bin/uos-ping /usr/bin/ping && \
     chmod 755 /compat/linux/usr/local/bin/systemctl /compat/linux/usr/bin/systemctl \
         /compat/linux/usr/local/bin/uos /compat/linux/usr/bin/uos \
-        /compat/linux/usr/local/bin/install /compat/linux/usr/bin/install
+        /compat/linux/usr/local/bin/install /compat/linux/usr/bin/install \
+        /compat/linux/usr/local/bin/ping /compat/linux/usr/bin/ping
 
 # UniFi OS Server ports:
 # 443       - HTTPS Web UI (unifi-core via nginx)

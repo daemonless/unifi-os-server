@@ -1,0 +1,149 @@
+#!/usr/local/bin/python3
+"""Single-process Linux-compatible ICMP ping for unifi-core under linuxulator.
+
+FreeBSD's /sbin/ping links libcasper (pdfork), which leaves a <defunct> zygote
+for the duration of each ping inside a jail, and takes -W in milliseconds
+rather than Linux iputils-ping's seconds.
+"""
+
+import getopt
+import os
+import select
+import socket
+import struct
+import sys
+import time
+
+
+def checksum(data: bytes) -> int:
+    if len(data) % 2:
+        data += b"\x00"
+    total = sum(struct.unpack(f"!{len(data) // 2}H", data))
+    total = (total >> 16) + (total & 0xFFFF)
+    total += total >> 16
+    return ~total & 0xFFFF
+
+
+def main() -> int:
+    try:
+        opts, args = getopt.getopt(sys.argv[1:], "46c:i:I:noqs:t:w:W:")
+    except getopt.GetoptError as exc:
+        print(f"ping: {exc}", file=sys.stderr)
+        return 2
+
+    if not args:
+        print("ping: missing destination", file=sys.stderr)
+        return 2
+
+    count = None
+    interval = 1.0
+    size = 56
+    timeout = 1.0
+    deadline = None
+    ttl = None
+    quiet = False
+    one_reply = False
+
+    for opt, val in opts:
+        if opt == "-c":
+            count = max(1, int(val))
+        elif opt == "-i":
+            interval = max(0.01, float(val))
+        elif opt == "-s":
+            size = max(0, int(val))
+        elif opt == "-W":
+            timeout = max(0.05, float(val))
+        elif opt == "-w":
+            deadline = max(0.05, float(val))
+        elif opt == "-t":
+            ttl = max(1, min(255, int(val)))
+        elif opt == "-q":
+            quiet = True
+        elif opt == "-o":
+            one_reply = True
+
+    target = args[0]
+    try:
+        infos = socket.getaddrinfo(target, None, socket.AF_INET, socket.SOCK_RAW)
+        dest_ip = infos[0][4][0]
+    except OSError as exc:
+        print(f"ping: {target}: {exc}", file=sys.stderr)
+        return 2
+
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_RAW, socket.IPPROTO_ICMP)
+    except OSError as exc:
+        print(f"ping: socket: {exc}", file=sys.stderr)
+        return 2
+
+    if ttl is not None:
+        sock.setsockopt(socket.IPPROTO_IP, socket.IP_TTL, ttl)
+
+    ident = os.getpid() & 0xFFFF
+    payload = b"\x00" * size
+    start_all = time.monotonic()
+    sent = 0
+    received = 0
+    seq = 0
+
+    try:
+        while count is None or seq < count:
+            now = time.monotonic()
+            if deadline is not None and now - start_all >= deadline:
+                break
+
+            seq += 1
+            hdr = struct.pack("!BBHHH", 8, 0, 0, ident, seq & 0xFFFF)
+            pkt = struct.pack("!BBHHH", 8, 0, checksum(hdr + payload), ident, seq & 0xFFFF) + payload
+            send_time = time.monotonic()
+            try:
+                sock.sendto(pkt, (dest_ip, 0))
+            except OSError:
+                break
+            sent += 1
+
+            wait_end = send_time + timeout
+            if deadline is not None:
+                wait_end = min(wait_end, start_all + deadline)
+
+            got_reply = False
+            while True:
+                remaining = wait_end - time.monotonic()
+                if remaining <= 0:
+                    break
+                readable, _, _ = select.select([sock], [], [], remaining)
+                if not readable:
+                    break
+                data, addr = sock.recvfrom(4096)
+                if addr[0] != dest_ip or len(data) < 28:
+                    continue
+                ihl = (data[0] & 0x0F) * 4
+                if len(data) < ihl + 8:
+                    continue
+                icmp_type, icmp_code, _, r_ident, r_seq = struct.unpack_from("!BBHHH", data, ihl)
+                if icmp_type == 0 and icmp_code == 0 and r_ident == ident and r_seq == (seq & 0xFFFF):
+                    rtt_ms = (time.monotonic() - send_time) * 1000.0
+                    received += 1
+                    got_reply = True
+                    if not quiet:
+                        print(f"{len(data) - ihl} bytes from {dest_ip}: icmp_seq={seq} time={rtt_ms:.2f} ms")
+                    break
+
+            if got_reply and one_reply:
+                break
+            if count is None or seq < count:
+                sleep_for = (send_time + interval) - time.monotonic()
+                if deadline is not None:
+                    sleep_for = min(sleep_for, (start_all + deadline) - time.monotonic())
+                if sleep_for > 0:
+                    time.sleep(sleep_for)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        sock.close()
+
+    return 0 if received > 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
