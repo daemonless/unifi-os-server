@@ -27,6 +27,8 @@ api_needle = """    # UniFi OS public API
     location /api/ {
 """
 if api_needle not in s:
+    api_needle = "    location /api/ {\n"
+if api_needle not in s:
     raise SystemExit(f"setup API insertion point not found in {p}")
 
 if "FreeBSD setup intro route compatibility" not in s:

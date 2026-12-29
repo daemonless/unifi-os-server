@@ -36,8 +36,13 @@ LABEL org.opencontainers.image.title="UniFi OS Server" \
 # - python3: Used during build to extract OCI layers
 ARG PACKAGES="linux_base-rl9 postgresql14-server mongodb70 nginx openjdk25-headless python3"
 RUN pkg-slim enable && \
+    pkg-slim ignore '/usr/local/bin/mongos' && \
     pkg update && \
     pkg install -y ${PACKAGES} && \
+    rm -rf /compat/linux/usr/lib/locale/locale-archive* \
+        /compat/linux/usr/share/locale/* \
+        /compat/linux/usr/share/doc/* \
+        /compat/linux/usr/share/man/* && \
     pkg clean -ay && \
     rm -rf /var/cache/pkg/* /var/db/pkg/repos/* /var/db/pkg/repo-*.sqlite
 
@@ -144,6 +149,14 @@ RUN case "${FREEBSD_ARCH}" in \
     chmod -R o+rX /usr/share/unifi-core /usr/share/unifi-assets /usr/share/unifi \
         /usr/lib/ulp-go && \
     chown -R bsd:bsd /usr/share/unifi /usr/share/unifi-assets && \
+    \
+    # Prune non-runtime node_modules debris (foreign aws-crt prebuilds, sourcemaps, TS types)
+    if [ -d /usr/share/unifi-core/app/node_modules/aws-iot-device-sdk-v2/node_modules/aws-crt/dist/bin ]; then \
+        find /usr/share/unifi-core/app/node_modules/aws-iot-device-sdk-v2/node_modules/aws-crt/dist/bin \
+            -mindepth 1 -maxdepth 1 -type d ! -name "${UOS_PLATFORM}-glibc" -exec rm -rf {} +; \
+    fi && \
+    rm -rf /usr/share/unifi-core/app/node_modules/@types && \
+    find /usr/share/unifi-core/app/node_modules \( -name '*.map' -o -name '*.d.ts' \) -delete && \
     \
     # Cleanup — rootfs and extracted OCI layer staging dir no longer needed
     rm -rf /var/tmp/uos-rootfs /var/tmp/uos-layers /tmp/*
