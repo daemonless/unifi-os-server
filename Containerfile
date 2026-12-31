@@ -104,8 +104,11 @@ RUN case "${FREEBSD_ARCH}" in \
     cp /var/tmp/uos-rootfs/usr/bin/dbus-daemon /usr/local/bin/dbus-daemon && \
     cp /var/tmp/uos-rootfs/usr/bin/uos-agent /usr/local/bin/uos-agent && \
     \
-    # Go service (statically linked against glibc, runs directly on FreeBSD)
+    # Go service (statically linked with SVR4 ELF brand and no PT_INTERP/ABI note,
+    # so brand it as Linux explicitly for hosts where kern.elf64.fallback_brand=-1,
+    # including aarch64)
     cp /var/tmp/uos-rootfs/usr/sbin/ulp-go-app /usr/local/bin/ulp-go-app && \
+    brandelf -t Linux /usr/local/bin/ulp-go-app && \
     \
     # unifi-core app, assets, and dbus service definitions
     cp -r /var/tmp/uos-rootfs/usr/share/unifi-core /usr/share/ && \
