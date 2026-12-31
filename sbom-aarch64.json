@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-29T23:16:34Z",
+  "generated": "2026-12-31T18:20:29Z",
   "image": "unifi-os-server",
   "tags": {
     "latest-aarch64": {
       "app_version": "6.0.27",
       "arch": "aarch64",
-      "generated": "2026-12-29T23:15:19Z",
+      "generated": "2026-12-31T18:19:19Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -272,6 +272,13 @@
             "licenses": [
               "BSD2CLAUSE"
             ],
+            "name": "daemonless-tools",
+            "version": "0.1.1"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
             "name": "dsu",
             "version": "0.1.1"
           },
@@ -372,7 +379,7 @@
               "ZLIB"
             ],
             "name": "jpeg-turbo",
-            "version": "3.2.1_1"
+            "version": "3.2.2"
           },
           {
             "licenses": [
@@ -443,7 +450,7 @@
               "MIT"
             ],
             "name": "libnghttp2",
-            "version": "1.71.0_1"
+            "version": "1.72.0"
           },
           {
             "licenses": [
@@ -528,7 +535,7 @@
               "BSD2CLAUSE"
             ],
             "name": "nginx",
-            "version": "1.30.9_2,3"
+            "version": "1.30.9_3,3"
           },
           {
             "licenses": [
@@ -564,7 +571,7 @@
               "BSD2CLAUSE"
             ],
             "name": "pkg",
-            "version": "2.9.4"
+            "version": "2.10.0"
           },
           {
             "licenses": [
@@ -4562,7 +4569,7 @@
       "source": "upstream",
       "summary": {
         "dotnet": 0,
-        "freebsd": 90,
+        "freebsd": 91,
         "go": 167,
         "java": 180,
         "node": 430,
@@ -4570,7 +4577,7 @@
         "python": 1,
         "ruby": 0,
         "rust": 0,
-        "total": 868
+        "total": 869
       }
     }
   }
