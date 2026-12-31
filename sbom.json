@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-29T21:49:29Z",
+  "generated": "2026-12-31T16:52:45Z",
   "image": "unifi-os-server",
   "tags": {
     "latest-amd64": {
       "app_version": "6.0.27",
       "arch": "amd64",
-      "generated": "2026-12-29T21:48:08Z",
+      "generated": "2026-12-31T16:51:29Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -274,6 +274,13 @@
             ],
             "name": "cyrus-sasl",
             "version": "2.1.28_7"
+          },
+          {
+            "licenses": [
+              "BSD2CLAUSE"
+            ],
+            "name": "daemonless-tools",
+            "version": "0.1.0"
           },
           {
             "licenses": [
@@ -4569,7 +4576,7 @@
       "source": "upstream",
       "summary": {
         "dotnet": 0,
-        "freebsd": 91,
+        "freebsd": 92,
         "go": 167,
         "java": 180,
         "node": 430,
@@ -4577,7 +4584,7 @@
         "python": 1,
         "ruby": 0,
         "rust": 0,
-        "total": 869
+        "total": 870
       }
     }
   }
